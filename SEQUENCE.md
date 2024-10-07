@@ -1,0 +1,3 @@
+List構造のSEQUENCEListとMap構造のSEQUENCEMapを用意しておく
+
+名前つきのSEQUENCEMapで作成、配列型やdecodeで名前のないSEQUENCEListを使う、という構成。
