@@ -1644,3 +1644,199 @@ Type
 "(" ElementSetSpecs ")"
 ~~~
 同じ「Type」および「ElementSetSpecs」仕様を持ちます。
+
+## 17 型と値の定義
+**17.1** 型は「Type」という表記法で指定されるものとする。
+~~~
+Type ::= BuiltinType | ReferencedType | ConstrainedType
+~~~
+**17.2** ASN.1 の組み込み型は、「BuiltinType」という表記法で指定され、以下のように定義される。
+~~~
+BuiltinType ::=
+    BitStringType
+|   BooleanType
+|   CharacterStringType
+|   ChoiceType
+|   DateType
+|   DateTimeType
+|   DurationType
+|   EmbeddedPDVType
+|   EnumeratedType
+|   ExternalType
+|   InstanceOfType
+|   IntegerType
+|   IRIType
+|   NullType
+|   ObjectClassFieldType
+|   ObjectIdentifierType
+|   OctetStringType
+|   RealType
+|   RelativeIRIType
+|   RelativeOIDType
+|   SequenceType
+|   SequenceOfType
+|   SetType
+|   SetOfType
+|   PrefixedType
+|   TimeType
+|   TimeOfDayType
+~~~
+さまざまな「BuiltinType」表記法は、次の条項で定義されています（特に明記されていない限り、この勧告 | 国際標準では）。
+~~~
+BitStringType 22
+BooleanType 18
+CharacterStringType 40
+ChoiceType 29
+DateType 38.4.1
+DateTimeType 38.4.3
+DurationType 38.4.4
+EmbeddedPDVType 36
+EnumeratedType 20
+ExternalType 37
+InstanceOfType Rec. ITU-T X.681 | ISO/IEC 8824-2, Annex C
+IntegerType 19
+IRIType 34
+NullType 24
+ObjectClassFieldType Rec. ITU-T X.681 | ISO/IEC 8824-2, 14.1
+ObjectIdentifierType 32
+OctetStringType 23
+RealType 21
+RelativeIRIType 35
+RelativeOIDType 33
+SequenceType 25
+SequenceOfType 26
+SetType 27
+SetOfType 28
+PrefixedType 31
+TimeType 38.1.1
+TimeOfDayType 38.4.2
+~~~
+
+**17.3** ASN.1 の参照型は「ReferencedType」という表記法で指定されます。
+~~~
+ReferencedType ::=
+    DefinedType
+|   UsefulType
+|   SelectionType
+|   TypeFromObject
+|   ValueSetFromObjects
+~~~
+「ReferencedType」表記法は、他の型（最終的には組み込み型）を参照するための代替手段を提供します。様々な「ReferencedType」表記法、およびそれらが参照する型を決定する方法は、特に明記されていない限り、本勧告 | 国際規格の以下の箇所で規定されています。
+~~~
+DefinedType 14.1
+UsefulType 45.1
+SelectionType 30
+TypeFromObject Rec. ITU-T X.681 | ISO/IEC 8824-2, clause 15
+ValueSetFromObjects Rec. ITU-T X.681 | ISO/IEC 8824-2, clause 15
+~~~
+
+**17.4** 「ConstrainedType」は第49節で定義されています。
+
+**17.5** 本勧告｜国際規格では、セット型、シーケンス型、および選択型の構成要素を指定する際に「NamedType」という表記法を使用することを要求しています。「NamedType」の表記法は次のとおりです。
+~~~
+NamedType ::= identifier Type
+~~~
+
+**17.6** 「identifier」は、値表記法、内部サブタイプ制約、および構成要素関係制約において、セット型、シーケンス型、または選択型の構成要素を一意に参照するために使用されます（ITU-T勧告X.682｜ISO/IEC 8824-3を参照）。これは型の一部ではなく、型に影響を与えません。
+
+**17.7** ある型の値は、「Value」という表記法または「XMLValue」という表記法で指定されます。
+~~~
+Value ::=
+    BuiltinValue
+|   ReferencedValue
+|   ObjectClassFieldValue
+XMLValue ::=
+    XMLBuiltinValue
+|   XMLObjectClassFieldValue
+~~~
+
+>注1 – 「ObjectClassFieldValue」および「XMLObjectClassFieldValue」は、Rec. ITU-T X.681 | ISO/IEC 8824-2、14.6 で定義されています。
+
+>注2 – 「XMLValue」は「XMLTypedValue」でのみ使用されます。
+
+**17.8** 「XMLValue」生成規則のいずれかの部分が、XML 開始タグの直後に XML 終了タグが続き、12.1.4 で許可されているように挿入された空白文字によって区切られている場合（例：<field1></field1>）、これらの 2 つの XML タグと、その間にある空白文字は、1 つの XML 空要素タグ（<field1/>）に置き換えることができます。
+
+>注 – 開始タグの最後の「>」文字と終了タグの最初の「<」文字の間に、12.1.4 で許可されているように挿入された空白文字を除く空白文字が存在する場合、上記の条件は満たされません。
+
+**17.9** ASN.1 の組み込み型の値は、次のように定義される表記法「XMLBuiltinValue」（17.10 を参照）または「BuiltinValue」で指定できます。
+~~~
+BuiltinValue ::=
+    BitStringValue
+|   BooleanValue
+|   CharacterStringValue
+|   ChoiceValue
+|   EmbeddedPDVValue
+|   EnumeratedValue
+|   ExternalValue
+|   InstanceOfValue
+|   IntegerValue
+|   IRIValue
+|   NullValue
+|   ObjectIdentifierValue
+|   OctetStringValue
+|   RealValue
+|   RelativeIRIValue
+|   RelativeOIDValue
+|   SequenceValue
+|   SequenceOfValue
+|   SetValue
+|   SetOfValue
+|   PrefixedValue
+|   TimeValue
+~~~
+様々な「BuiltinValue」表記法はそれぞれ、17.2に記載されている対応する「BuiltinType」表記法と同じ節で定義されています。
+
+**17.10** 「XMLBuiltinValue」は次のように定義されます。
+~~~
+XMLBuiltinValue ::=
+    XMLBitStringValue
+|   XMLBooleanValue
+|   XMLCharacterStringValue
+|   XMLChoiceValue
+|   XMLEmbeddedPDVValue
+|   XMLEnumeratedValue
+|   XMLExternalValue
+|   XMLInstanceOfValue
+|   XMLIntegerValue
+|   XMLIRIValue
+|   XMLNullValue
+|   XMLObjectIdentifierValue
+|   XMLOctetStringValue
+|   XMLRealValue
+|   XMLRelativeIRIValue
+|   XMLRelativeOIDValue
+|   XMLSequenceValue
+|   XMLSequenceOfValue
+|   XMLSetValue
+|   XMLSetOfValue
+|   XMLPrefixedValue
+|   XMLTimeValue
+~~~
+各種の「XMLBuiltinValue」表記法はそれぞれ、対応する「BuiltinType」表記法と同じ節で定義されています（上記17.2を参照）。
+
+**17.11** ASN.1の参照値は、「ReferencedValue」表記法で指定されます。
+~~~
+ReferencedValue ::=
+    DefinedValue
+|   ValueFromObject
+~~~
+「ReferencedValue」表記法は、他の値（最終的には組み込み値）を参照するための代替手段を提供します。各種の「ReferencedValue」表記法、およびそれらが参照する値の決定方法は、以下の箇所で規定されています（特に断りのない限り、本勧告 | 国際規格）。
+~~~
+DefinedValue 14.1
+ValueFromObject Rec. ITU-T X.681 | ISO/IEC 8824-2、第15節
+~~~
+**17.12** 型が「BuiltinType」、「ReferencedType」、または「ConstrainedType」のいずれであるかに関わらず、その値はその型の「BuiltinValue」または「ReferencedValue」のいずれかで指定できます。
+
+**17.13** 「NamedType」表記法を用いて参照される型の値は、「NamedValue」表記法によって定義されるものとする。また、「XMLValue」の一部として使用される場合は、「XMLNamedValue」表記法によって定義されるものとする。これらの生成規則は以下のとおりである。
+~~~
+NamedValue ::= identifier Value
+XMLNamedValue ::= "<" & identifier ">" XMLValue "</" & identifier ">"
+~~~
+ここで、「identifier」は「NamedType」表記法で使用されるものと同じである。
+
+>注 – 「identifier」は表記法の一部であり、値自体の一部ではない。これは、集合型、シーケンス型、または選択型の構成要素を一意に参照するために使用される。
+
+**17.14** 型の定義において、拡張マーカーが暗黙的（13.4項参照）または明示的に存在していても（6項参照）、値の表記法には影響を与えない。つまり、拡張マーカーを持つ型の値表記は、拡張マーカーがない場合と全く同じです。
+
+>注 – 節50.11では、サブタイプ制約で使用される値表記が、親型の拡張ルートに存在しない値を参照することを禁止しています。
+
