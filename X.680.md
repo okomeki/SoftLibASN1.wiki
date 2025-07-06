@@ -1840,3 +1840,171 @@ XMLNamedValue ::= "<" & identifier ">" XMLValue "</" & identifier ">"
 
 >注 – 節50.11では、サブタイプ制約で使用される値表記が、親型の拡張ルートに存在しない値を参照することを禁止しています。
 
+## 18 boolean型の表記法
+**18.1** boolean型（3.8.8 参照）は、「BooleanType」という表記法で参照されるものとする。
+~~~
+BooleanType ::= BOOLEAN
+~~~
+**18.2** この表記法で定義される型のタグは、ユニバーサルクラス、番号 1 である。
+
+**18.3** boolean型（3.8.85 および 3.8.44 参照）の値は、「BooleanValue」という表記法で定義されるものとする。また、「XMLValue」として使用する場合は、「XMLBooleanValue」という表記法で定義されるものとする。これらの生成規則は以下のとおりである。
+~~~
+BooleanValue ::= TRUE | FALSE
+
+XMLBooleanValue ::=
+    EmptyElementBoolean
+|   TextBoolean
+
+EmptyElementBoolean ::=
+    "<" & "true" "/>"
+|   "<" & "false" "/>"
+
+TextBoolean ::=
+    extended-true
+|   extended-false
+~~~
+
+**18.4** 「XMLValueAssignment」に「EmptyElementBoolean」が出現する場合、その「XMLValueAssignment」には「TextBoolean」は出現しないものとする。
+
+## 19 整数型の表記法
+
+**19.1** 整数型（3.8.48 参照）は、「IntegerType」という表記法で参照されるものとする。
+~~~
+IntegerType ::=
+    INTEGER
+|   INTEGER "{" NamedNumberList "}"
+
+NamedNumberList ::=
+    NamedNumber
+|   NamedNumberList "," NamedNumber
+
+NamedNumber ::=
+    identifier "(" SignedNumber ")"
+|   identifier "(" DefinedValue ")"
+
+SignedNumber ::=
+    number
+|   "-" number
+~~~
+
+**19.2** 「number」が 0 の場合、「SignedNumber」の 2 番目の代替表記法は使用しないものとする。
+
+**19.3** 「NamedNumberList」は型の定義において重要ではありません。これは、19.9 で規定される値表記法においてのみ使用されます。
+
+**19.4** 「DefinedValue」内の「valuereference」は整数型でなければなりません。
+
+>注 – 「NamedNumber」に関連付けられた値を指定するために「識別子」を使用することはできないため、「DefinedValue」が「IntegerValue」と誤って解釈されることはありません。したがって、以下の場合、
+~~~
+a INTEGER ::= 1
+T1 ::= INTEGER { a(2) }
+T2 ::= INTEGER { a(3), b(a) }
+c T2 ::= b
+d T2 ::= a
+~~~
+>c は a の2番目または3番目の出現への参照ではないため、値1を表し、d は値3を表します。
+
+**19.5** 「NamedNumberList」に出現する各「SignedNumber」または「DefinedValue」の値はそれぞれ異なり、整数型の区別された値を表します。
+
+**19.6** 「NamedNumberList」に出現する各「識別子」はそれぞれ異なります。
+
+**19.7** 「NamedNumberList」における「NamedNumber」の順序は重要ではありません。
+
+**19.8** この表記法で定義される型のタグは、ユニバーサルクラス番号2です。
+
+**19.9** 整数型の値は、「IntegerValue」表記法で定義されるものとします。また、「XMLValue」として使用する場合は、「XMLIntegerValue」表記法で定義されるものとします。これらの規則は次のとおりです。
+~~~
+IntegerValue ::=
+    SignedNumber
+|   identifier
+
+XMLIntegerValue ::=
+    XMLSignedNumber
+|   EmptyElementInteger
+|   TextInteger
+
+XMLSignedNumber ::=
+    number
+|   "-" & number
+
+EmptyElementInteger ::=
+    "<" & identifier "/>"
+
+TextInteger ::=
+    identifier
+~~~
+**19.10** 「XMLValueAssignment」に「EmptyElementInteger」が出現する場合、その「XMLValueAssignment」には「TextInteger」は出現しないものとします。
+
+**19.11** 「IntegerValue」および「XMLIntegerValue」の最後の2つの代替表現における「識別子」は、値が関連付けられている「IntegerType」内の「識別子」のいずれかであり、対応する数値を表すものとする。
+
+>注 – 「識別子」が定義されている整数値を参照する場合は、「IntegerValue」の「識別子」形式と「XMLIntegerValue」の「識別子」形式のいずれかを使用することを推奨する。
+
+**19.12** 「NamedNumberList」を持つ整数型の値表記のインスタンス内において、「NamedNumberList」の「識別子」と参照名の両方である名前が出現した場合、その名前は「識別子」として解釈される。
+
+**19.13** 「数値」が0の場合、「XMLSignedNumber」の2番目の代替表現は使用してはならない。
+
+## 20 列挙型の表記法
+
+**20.1** 列挙型（3.8.30 参照）は、「列挙型」という表記法で参照されるものとする。
+~~~
+EnumeratedType ::=
+    ENUMERATED "{" Enumerations "}"
+
+Enumerations ::=
+    RootEnumeration
+|   RootEnumeration "," "..." ExceptionSpec
+|   RootEnumeration "," "..." ExceptionSpec "," AdditionalEnumeration
+
+RootEnumeration ::= Enumeration
+
+AdditionalEnumeration ::= Enumeration
+
+Enumeration ::= EnumerationItem | EnumerationItem "," Enumeration
+
+EnumerationItem ::= identifier | NamedNumber
+~~~
+
+>注1 – 「EnumeratedType」の各値には、異なる整数に関連付けられた識別子が付与されます。ただし、値自体には整数の意味は想定されていません。「EnumerationItem」の代替として「NamedNumber」を指定することで、値の表現を制御でき、互換性のある拡張を容易にすることができます。
+
+>注2 – 「RootEnumeration」内の「NamedNumber」内の数値は、必ずしも順序付けまたは連続している必要はなく、
+「AdditionalEnumeration」内の「NamedNumber」内の数値は順序付けされていますが、必ずしも連続している必要はありません。
+
+**20.2** 各「NamedNumber」について、「識別子」および「SignedNumber」は、「Enumeration」内の他のすべての「識別子」および「SignedNumber」と異なる必要があります。19.2項および19.4項は、各「NamedNumber」にも適用されます。
+**20.3** 「識別子」である各「EnumerationItem」（「EnumeratedType」内）には、それぞれ異なる非負整数が連続的に割り当てられます。「RootEnumeration」には、0から始まる連続する整数が割り当てられますが、「NamedNumber」である「EnumerationItem」で使用される整数は除きます。
+
+>注：整数値は、符号化規則の定義を支援するために「EnumerationItem」に関連付けられます。ASN.1仕様では、それ以外の目的では使用されません。
+
+**20.4** 新しい「EnumerationItem」の値は、その型内で以前に定義されたすべての「AdditionalEnumeration」の値よりも大きくなければなりません。
+
+**20.5** 「AdditionalEnumeration」内の「EnumerationItem」の定義に「NamedNumber」が使用される場合、それに関連付けられた値は、（この型内で）以前に定義されたすべての「EnumerationItem」の値と異なるものとします。これは、以前に定義された「EnumerationItem」が列挙ルートに存在するかどうかに関わらず適用されます。例：
+~~~
+A ::= ENUMERATED {a, b, ..., c(0)} -- invalid, since both 'a' and 'c' equal 0
+B ::= ENUMERATED {a, b, ..., c, d(2)} -- invalid, since both 'c' and 'd' equal 2
+C ::= ENUMERATED {a, b(3), ..., c(1)} -- valid, 'c' = 1
+D ::= ENUMERATED {a, b, ..., c(2)} -- valid, 'c' = 2
+~~~
+
+**20.6** 「AdditionalEnumeration」代替項目における最初の「EnumerationItem」に関連付けられた値は、「識別子」（「NamedNumber」ではない）であり、「RootEnumeration」に定義されていない「EnumerationItem」のうち、それより小さい値でなければなりません。また、「AdditionalEnumeration」内の先行するすべての「EnumerationItem」（もしあれば）のうち、それより小さい値でなければなりません。例えば、以下の例はすべて有効です。
+~~~
+A ::= ENUMERATED {a, b, ..., c} -- c = 2
+B ::= ENUMERATED {a, b, c(0), ..., d} -- d = 3
+C ::= ENUMERATED {a, b, ..., c(3), d} -- d = 4
+D ::= ENUMERATED {a, z(25), ..., d} -- d = 1
+~~~
+
+**20.7** 列挙型は、ユニバーサルクラス10番のタグを持つ。
+
+**20.8** 列挙型の値は、「EnumeratedValue」という表記法で定義されるものとする。また、「XMLValue」として使用する場合は、「XMLEnumeratedValue」という表記法で定義されるものとする。これらの生成規則は以下のとおりである。
+~~~
+EnumeratedValue ::= identifier
+XMLEnumeratedValue ::=
+    EmptyElementEnumerated
+|   TextEnumerated
+EmptyElementEnumerated ::= "<" & identifier "/>"
+TextEnumerated ::= identifier
+~~~
+
+**20.9** 「XMLValueAssignment」に「EmptyElementEnumerated」が出現する場合、その「XMLValueAssignment」には「TextEnumerated」は出現しないものとする。
+
+**20.10** 「EnumeratedValue」および「XMLEnumeratedValue」の2つの選択肢における「識別子」は、その値が関連付けられている「EnumeratedType」シーケンス内の「識別子」と等しくなければならない。
+
+**20.11** 列挙型の値表記のインスタンス内において、「Enumeration」の「識別子」と参照名の両方である名前が出現した場合、その名前は「識別子」として解釈されるものとする。
