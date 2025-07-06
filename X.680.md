@@ -1464,3 +1464,183 @@ Assignment 代替表現 定義項
 
 **13.22** 「EncodingControlSections」は、第54項で規定されています。
 
+## 14 型定義および値定義の参照
+**14.1** 定義済み型および値生成規則:
+~~~
+DefinedType ::=
+     ExternalTypeReference
+   | typereference
+   | ParameterizedType
+   | ParameterizedValueSetType
+DefinedValue ::=
+     ExternalValueReference
+   | valuereference
+   | ParameterizedValue
+~~~
+は、型定義および値定義を参照するために使用するシーケンスを指定します。「ParameterizedType」および「ParameterizedValueSetType」で識別される型、および「ParameterizedValue」で識別される値は、Rec. ITU-T X.683 | ISO/IEC 8824-4 で規定されています。
+
+**14.2** 「NonParameterizedTypeName」生成規則:
+~~~
+NonParameterizedTypeName ::=
+     ExternalTypeReference
+   | typereference
+   | xmlasn1typename
+~~~
+は、ASN.1型を表すためにXMLタグ名が必要な場合に使用されます。結果として得られるXMLタグ名が「XML」で始まる場合、LOW LINE (95) を先頭に付加して「NonParameterizedTypeName」を形成します。
+
+**14.3** XML値表記法がASN.1モジュールで使用される場合、"xmlasn1typename"が"CHOICE"、"ENUMERATED"、"SEQUENCE"、"SEQUENCE_OF"、"SET"、または"SET_OF"であるとき、3番目の選択肢は、"XMLValueAssignment"（16.2項参照）または"XMLOpenTypeFieldVal"（ITU-T勧告X.681 | ISO/IEC 8824-2、14.6項参照）の"XMLTypedValue"における"NonParameterizedTypeName"として使用してはならない。
+
+> 注：この制限は、ASN.1モジュールで使用されるXML値表記法に適用される。これらの"xmlasn1typename"はASN.1型を定義しないからである。 「xmlasn1typename」から形成された XML タグ名はエンコードされる型を決定するために使用されない為、エンコード ルール (XER など、Rec. ITU-T X.693 | ISO/IEC 8825-4 を参照) でのこの表記法の使用には制限はありません。
+
+**14.4** 13.19 に規定されている場合を除き、「typereference」、「valuereference」、「ParameterizedType」、「ParameterizedValueSetType」、または「ParameterizedValue」の代替参照は、参照が「typereference」または「valuereference」に型または値が割り当てられている「ModuleBody」（16.1 および 16.2 参照）内である場合を除き、使用してはならない。
+
+**14.5** 「ExternalTypeReference」および「ExternalValueReference」は、対応する「typereference」または「valuereference」が以下の条件を満たしていない限り使用してはならない。
+ * a) それぞれ型または値が割り当てられている（16.1 および 16.2 参照）。
+ * b) 対応する「modulereference」を定義するために使用される「ModuleBody」内の「Imports」節に存在している。
+他のモジュールの「Imports」節内の名前の参照は、その節内に「Symbol」が複数回出現しない場合にのみ許可される。
+
+> 注 – これは、2つの異なるモジュールで定義された同一の「シンボル」を別のモジュールにインポートすることを禁止するものではありません。
+ただし、モジュールAのIMPORTS句に同一の「シンボル」が複数回出現する場合、その「シンボル」はモジュールAを用いた外部参照では参照できません。
+
+**14.6** 外部参照は、モジュール内では、異なるモジュールで定義された参照名を参照するためにのみ使用され、以下の規則で規定されます。
+~~~
+ExternalTypeReference ::=
+     modulereference
+     "."
+     typereference
+ExternalValueReference ::=
+     modulereference
+     "."
+     valuereference
+~~~
+
+>注 – 追加の外部参照規則（「ExternalClassReference」、「ExternalObjectReference」、および「ExternalObjectSetReference」）は、Rec. ITU-T X.681 | ISO/IEC 8824-2で規定されています。
+
+**14.7** 参照元モジュールが「Imports」の「SymbolsImported」代替を使用して定義されている場合、外部参照内の「modulereference」は、「SymbolsImported」内の「SymbolsFromModule」のうちの1つの「GlobalModuleReference」に出現するものとします。参照元モジュールが「Imports」の「empty」代替を使用して定義されている場合、外部参照内の「modulereference」は、「Reference」が定義されているモジュール（参照元モジュールとは異なる）の「ModuleDefinition」に出現するものとします。
+
+**14.8** 「DefinedType」が「Type」によって規定される表記法の一部として使用される場合（例えば、「SubtypeConstraint」内）、その「DefinedType」は、C.6.2項に規定される「Type」と互換性を持つものとする。
+
+**14.9** ASN.1仕様における「DefinedValue」のすべての出現は「Type」によって規定され、その「DefinedValue」は、C.6.2項に規定される「Type」と互換性のある型の値を参照するものとする。
+
+## 15 ASN.1構成要素への参照をサポートするための表記法
+
+**15.1** ASN.1の型、値などの構成要素への正式な参照は、多くの目的において必要となる。
+そのような例としては、あるASN.1モジュール内の特定の型を識別するためのテキストを記述する必要がある場合が挙げられる。本項では、そのような参照を提供するために使用できる表記法を定義する。
+
+**15.2** この表記法によって、セット型またはシーケンス型の任意のコンポーネント（型内に必須またはオプションで存在するもの）を識別できるようになります。
+
+**15.3** ASN.1型定義の任意の部分は、「AbsoluteReference」構文構造を用いて参照できる。
+~~~
+AbsoluteReference ::=
+     "@" ModuleIdentifier
+     "."
+     ItemSpec
+ItemSpec ::=
+     typereference
+   | ItemId "." ComponentId
+ItemId ::= ItemSpec
+ComponentId ::=
+     identifier
+   | number
+   | "*"
+~~~
+>注 – AbsoluteReference構文は、本勧告 | 国際規格の他の部分では使用されない。これは、15.1に規定されている目的のために提供される。
+
+**15.4** 「ModuleIdentifier」は、ASN.1モジュールを識別する（13.1参照）。
+
+**15.5** 「DefinitiveIdentification」の第一または第二の選択肢が「ModuleIdentifier」の一部として使用される場合、「DefinitiveIdentification」は、名前が参照されているモジュールを一義的かつ一意に識別する。
+
+**15.6** 「typereference」は、「ModuleIdentifier」で識別されるモジュールで定義された任意のASN.1型を参照します。
+
+**15.7** 各「ItemSpec」内の「ComponentId」は、「ItemId」で識別された型のコンポーネントを識別します。識別するコンポーネントがセット型、シーケンス型、セット型、シーケンス型、または選択型のいずれでもない場合は、最後の「ComponentId」となります。
+
+**15.8** 「ComponentId」の「identifier」形式は、親の「ItemId」がセット型またはシーケンス型であり、そのセット型またはシーケンス型の「ComponentTypeLists」に含まれる「NamedType」の「identifier」のいずれかである必要がある場合に使用できます。また、「ItemId」が選択型を識別し、その選択型の「AlternativeTypeLists」に含まれる「NamedType」の「identifier」のいずれかである必要がある場合にも使用できます。その他の状況では使用できません。
+
+**15.9** 「ComponentId」の数値形式は、「ItemId」がsequence-of型またはset-of型の場合にのみ使用できます。数値の値は、sequence-of型またはset-of型における当該型のインスタンスを識別し、値「1」は当該型の最初のインスタンスを識別します。値0は、概念的な整数型構成要素（転送時に明示的には存在しない）を識別します。この構成要素には、囲む型の値に含まれるsequence-of型またはset-of型における当該型のインスタンスの数が含まれます。
+
+**15.10** 「ComponentId」の「*」形式は、「ItemId」がsequence-of型またはset-of型である場合にのみ使用できます。「ComponentId」の「*」形式の使用に関連するセマンティクスは、sequence-of型およびset-of型のすべての構成要素に適用されます。
+
+>注 – 次の例において、
+~~~
+M DEFINITIONS ::= BEGIN
+T ::= SEQUENCE {
+     a BOOLEAN,
+     b SET OF INTEGER
+}
+END
+~~~
+「T」の構成要素は、ASN.1モジュール外（またはコメント内）のテキストで参照できます。例えば、
+~~~
+-- if (@M.T.b.0 is odd) then:
+--        (@M.T.b.* shall be an odd integer)
+~~~
+これは、bの構成要素の数が奇数の場合、bのすべての構成要素が奇数でなければならないことを示すために使用されます。
+
+## 16 型と値の代入
+**16.1** 「typereference」には、「TypeAssignment」生成規則で規定される記法に従って型が割り当てられるものとする。
+~~~
+TypeAssignment ::=
+     typereference
+　   "::="
+     Type
+~~~
+「typereference」はASN.1予約語であってはならない（12.38参照）。
+
+**16.2** 「valuereference」には、「ValueAssignment」または「XMLValueAssignment」のいずれかの表記法で値が割り当てられるものとします。
+~~~
+ValueAssignment ::=
+     valuereference
+     Type
+     "::="
+     Value
+XMLValueAssignment ::=
+     valuereference
+     "::="
+     XMLTypedValue
+XMLTypedValue ::=
+     "<" & NonParameterizedTypeName ">"
+     XMLValue
+     "</" & NonParameterizedTypeName ">"
+   | "<" & NonParameterizedTypeName "/>"
+~~~
+
+「ValueAssignment」の「valuereference」に割り当てられる値は「Value」であり、「Type」によって制御され、「Type」で定義される型の値の表記法でなければなりません（16.3 で規定）。「XMLValueAssignment」の「valuereference」に割り当てられる値は「XMLValue」（17.7 参照）であり、「NonParameterizedTypeName」で定義される型の値の表記法でなければなりません（16.4 で規定）。これが「xmlasn1typename」項目である場合、表 4 の対応する行の ASN.1 組み込み型を識別します（14.3 も参照）。「XMLTypedValue」の「XMLValue」の周囲には、明示的に禁止されている場合を除き、空白文字を使用できます（41.9 および ITU-T 勧告 X.693 | ISO/IEC 8825-4、31.3.4.1 を参照）。
+
+**16.3** 「Value」は、17.7 で規定される型の値を表す表記法です。
+
+**16.4** 「XMLValue」は、その型の「XMLBuiltinValue」表記法である場合（17.10 を参照）、その型の値の表記法です。
+
+**16.5** 「XMLTypedValue」の2番目の代替（XML空要素タグの使用）は、「XMLValue」生成規則のインスタンスが空の場合にのみ使用できます。
+>注 – 「XMLValue」生成規則が空白のみを含む「xmlcstring」である場合、これは空ではないため、2番目の代替は使用できません。
+
+**16.6** 「typereference」には、「ValueSetTypeAssignment」生成規則で指定される表記法によって値セットを割り当てることができます。
+~~~
+ValueSetTypeAssignment ::=
+     typereference
+     Type
+     "::="
+     ValueSet
+~~~
+この表記法は、「typereference」に、「Type」で示される型のサブタイプとして定義され、「ValueSet」で指定または許可される値と全く同じ値を含む型を割り当てます。「typereference」はASN.1予約語（12.38参照）であってはなりませんが、型として参照することができます。「ValueSet」は16.7で定義されています。
+
+**16.7** 何らかの型によって制御される値セットは、「ValueSet」という表記法によって指定されます。
+~~~
+ValueSet ::= "{" ElementSetSpecs "}"
+~~~
+値セットは、「ElementSetSpecs」で指定されるすべての値（少なくとも1つは含まれます）で構成されます（50項参照）。
+
+**16.8** 「ValueSetTypeAssignment」プロダクションは次のように展開されます。
+~~~
+typereference
+Type
+"::="
+"{" ElementSetSpecs "}"
+~~~
+エンコーディング規則の適用を含むあらゆる目的において、これは以下のプロダクションの使用と全く同等であると定義されます。
+~~~
+typereference
+"::="
+Type
+"(" ElementSetSpecs ")"
+~~~
+同じ「Type」および「ElementSetSpecs」仕様を持ちます。
