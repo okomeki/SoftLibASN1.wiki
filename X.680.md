@@ -2240,7 +2240,7 @@ TextList ::=
 
 **22.19** CONTAINING という代替表記法は、ビット文字列型に CONTAINING を含む内容制約がある場合にのみ使用できます。その場合、「値」は「ContentsConstraint」における「型」の値を表す値表記法となります（ITU-T X.682 | ISO/IEC 8824-3、第11節を参照）。
 
->注 – この値表記法は、ITU-T X.682 | の規定により、サブタイプ制約に出現することはできません。 ISO/IEC 8824-3 の 11.3 節では、「ContentsConstraint」の後にさらなる制約を禁止しており、上記のテキストでは、ガバナーが「ContentsConstraint」を持たない限り、その使用を禁止しています。
+>注 – この値表記は、サブタイプ制約には決して出現できません。これは、Rec. ITU-T X.682 | ISO/IEC 8824-3 の 11.3 項で、「ContentsConstraint」の後にさらに制約が禁止されており、上記のテキストでは、ガバナーに「ContentsConstraint」がない限りその使用が禁止されているためです。
 
 **22.20** ビット文字列型に ENCODED BY を含まないコンテンツ制約がある場合は、CONTAINING 代替手段を使用する必要があります。
 
@@ -2275,3 +2275,274 @@ XMLOctetStringValue ::=
 注 – この値表記法は、ITU-T X.682 | の規定により、サブタイプ制約には出現できない。 ISO/IEC 8824-3 の 11.3 節では、「ContentsConstraint」の後に制約を追加することを禁止しており、上記の文面では、ガバナーが「ContentsConstraint」を持たない限り、その使用を禁止しています。
 
 **23.10** ENCODED BY を含まないオクテット文字列型にコンテンツ制約がある場合は、CONTAINING 型を使用してください。
+
+## 24 null型の表記 Notation for the null type
+**24.1** null型（3.8.51 参照）は、「NullType」という表記で参照されるものとする。
+~~~
+NullType ::= NULL
+~~~
+**24.2** この型は、ユニバーサルクラス5のタグを持ちます。
+
+**24.3** null型の値は、「NullValue」という表記で参照するか、「XMLValue」として使用する場合は「XMLNullValue」という表記で参照します。これらの規則は以下のとおりです。
+~~~
+NullValue ::= NULL
+XMLNullValue ::= empty
+~~~
+
+## 25 シーケンス型の表記法
+
+**25.1** シーケンス型（3.8.67 参照）を定義するための表記法は、「SequenceType」とする。
+~~~
+SequenceType ::=
+    SEQUENCE "{" "}"
+|   SEQUENCE "{" ExtensionAndException OptionalExtensionMarker "}"
+|   SEQUENCE "{" ComponentTypeLists "}"
+ExtensionAndException ::= "..." | "..." ExceptionSpec
+OptionalExtensionMarker ::= "," "..." | empty
+ComponentTypeLists ::=
+    RootComponentTypeList
+    |   RootComponentTypeList "," ExtensionAndException ExtensionAdditions
+        OptionalExtensionMarker
+|   RootComponentTypeList "," ExtensionAndException ExtensionAdditions
+        ExtensionEndMarker "," RootComponentTypeList
+    |   ExtensionAndException ExtensionAdditions ExtensionEndMarker ","
+        RootComponentTypeList
+|   ExtensionAndException ExtensionAdditions OptionalExtensionMarker
+RootComponentTypeList ::= ComponentTypeList
+ExtensionEndMarker ::= "," "..."
+ExtensionAdditions ::=
+    "," ExtensionAdditionList
+|   empty
+ExtensionAdditionList ::=
+    ExtensionAddition
+|   ExtensionAdditionList "," ExtensionAddition
+ExtensionAddition ::=
+    ComponentType
+|   ExtensionAdditionGroup
+ExtensionAdditionGroup ::= "[[" VersionNumber ComponentTypeList "]]"
+VersionNumber ::= empty | number ":"
+ComponentTypeList ::=
+    ComponentType
+|   ComponentTypeList "," ComponentType
+ComponentType ::=
+    NamedType
+|   NamedType OPTIONAL
+|   NamedType DEFAULT Value
+|   COMPONENTS OF Type
+~~~
+**25.2** 以下の条項において、「PrefixedType」は、次のいずれかの条件を満たす場合、テキストタグ付き型と定義されます。
+ * a) 「PrefixedType」が「TaggedType」である場合。
+ * b) 「PrefixedType」の「Type」がテキストタグ付き型である場合。
+
+**25.3** 自動タグ付けが選択されたモジュールの定義内に「ComponentTypeLists」生成規則が出現し（13.3 参照）、かつ「ComponentType」の最初の3つの選択肢のいずれにも出現する「NamedType」がテキストタグ付けされた型でない場合（25.2 参照）、自動タグ付け変換は「ComponentTypeLists」全体に対して選択されます。それ以外の場合は選択されません。
+
+>注1 – シーケンス型の構成要素リストの定義内で「TaggedType」表記法を使用すると、自動タグ付け機構による自動割り当てではなく、指定子がタグの制御権を持ちます。したがって、以下の場合：
+~~~
+T ::= SEQUENCE { a INTEGER, b [1] BOOLEAN, c OCTET STRING }
+~~~
+>このシーケンス型 T の定義が自動タグ付けが選択されたモジュール内に出現したとしても、構成要素リスト a、b、c には自動タグ付けは適用されません。
+
+>注記2 – 自動タグ付けが選択されたモジュール内に出現する「ComponentTypeLists」プロダクションのみが、自動タグ付けによる変換の対象となる。
+
+​​**25.4** 自動タグ付け変換を適用するかどうかの決定は、「ComponentTypeLists」の各出現ごとに個別に行われ、25.5で規定されるCOMPONENTS OF変換の前に行われる。ただし、25.8から25.10で規定されているように、自動タグ付け変換（適用される場合）はCOMPONENTS OF変換の後に適用され、その後に適用される。
+
+>注記 – この結果、自動タグ付けの適用は「ComponentTypeLists」にテキスト形式で存在するタグによって抑制されるが、COMPONENTS OFに続く「Type」にタグが存在する場合は抑制されない。
+
+**25.5** 「COMPONENTS OF Type」表記における「Type」はシーケンス型でなければならない。 「COMPONENTS OF Type」表記は、参照型のすべてのコンポーネント型（少なくとも1つは存在するものとする）が、コンポーネントリストのこの時点で含まれることを定義するために用いられるものとする。ただし、「Type」内に存在する可能性のある拡張マーカーおよび拡張追加は除く。（「COMPONENTS OF Type」内の「Type」の「RootComponentTypeList」のみが含まれ、拡張マーカーおよび拡張追加が存在する場合、「COMPONENTS OF Type」表記では無視される。）参照型に適用されたサブタイプ制約は、この変換では無視される。
+
+>注記：この変換は、以下の小節の要件が満たされる前に論理的に完了する。
+
+**25.6** 以下の小節はそれぞれ、ルートまたは拡張追加、あるいはその両方における「ComponentType」の出現の連続を識別する。25.6.1 の規則は、このようなすべての連続に適用されるものとする。
+
+**25.6.1** OPTIONAL または DEFAULT とマークされた「ComponentType」が1つ以上連続して出現する場合、それらの「ComponentType」のタグと、その系列内の直後のコンポーネントタイプのタグは互いに異なるものとする（31.2 参照）。自動タグ付けを選択した場合、タグが互いに異なるという要件は自動タグ付けの実行後にのみ適用され、常に満たされる。
+
+**25.6.2** 細目 25.6.1 は、ルート内の一連の「ComponentType」に適用される。
+
+**25.6.3** 細目 25.6.1 は、ルートまたは拡張追加内の一連の「ComponentType」に、型定義における出現順序（バージョンを示す括弧および省略記号はすべて無視する）に従って適用される。 （52.7も参照）
+
+**25.7** 「ComponentTypeLists」の3番目または4番目の選択肢が使用される場合、拡張追加におけるすべての「ComponentType」は、後続の「RootComponentTypeList」においてOPTIONALまたはDEFAULTとマークされていない最初の「ComponentType」まで、テキスト的に後続する「ComponentType」のタグとは異なるタグを持つものとする。（52.7も参照）
+
+**25.8** 「ComponentTypeLists」の自動タグ付け変換は、論理的には25.5で規定された変換の後に実行されるが、25.3でその変換が「ComponentTypeLists」の該当箇所に適用されると判断された場合に限る。自動タグ付け変換は、「ComponentTypeLists」の各「ComponentType」に、元々「NamedType」生成規則に含まれていた「Type」を、25.10で規定された「TaggedType」の代替出現に置き換えることで適用される。
+
+**25.9** 自動タグ付けが有効になっていて、拡張ルートの「ComponentType」にタグがない場合、「ExtensionAdditionList」内の「ComponentType」はテキストでタグ付けされたタイプにはなりません。
+
+**25.10** 自動タグ付けが有効な場合、置換「TaggedType」は以下のように指定されます。
+ * a) 置換「TaggedType」表記は「Tag Type」の代替を使用します。
+ * b) 置換「TaggedType」の「Class」は空です（つまり、タグ付けはコンテキスト依存です）。
+ * c) 置換「TaggedType」の「ClassNumber」は、「RootComponentTypeList」の最初の「ComponentType」に対してはタグ値0、2番目の「ComponentType」に対してはタグ値1、というように、タグ番号が増加するにつれて増加していきます。
+ * d) 「ExtensionAdditionList」の最初の「ComponentType」の置換「TaggedType」の「ClassNumber」は、「RootComponentTypeList」が欠落している場合は0、そうでない場合は「RootComponentTypeList」の最大の「ClassNumber」より1大きい値となり、「ExtensionAdditionList」の次の「ComponentType」の「ClassNumber」は最初の「ComponentType」より1大きい値となり、以下同様にタグ番号が増加していきます。
+ * e) 置換「TaggedType」の「Type」は、置換される元の「Type」である。
+
+>注1 – 置換「TaggedType」における暗黙的タグ付けまたは明示的タグ付けの指定に関する規則は、31.2.7に規定されている。自動タグ付けは、「Type」が選択型、オープン型表記、または「DummyReference」（Rec. ITU-T X.683 | ISO/IEC 8824-4, 8.3参照）である場合を除き、常に暗黙的タグ付けとなる。これらの場合は明示的タグ付けとなる。
+
+>​​注2 – 25.8が満たされると、コンポーネントのタグは完全に決定され、自動タグ付け変換が適用される別の「ComponentTypeLists」内のコンポーネント定義でシーケンス型が参照された場合でも、タグは変更されない。したがって、以下のケースでは、
+~~~
+T ::= SEQUENCE { a Ta, b Tb, c Tc }
+E ::= SEQUENCE { f1 E1, f2 T, f3 E3 }
+~~~
+>E のコンポーネントに適用される自動タグ付けは、T のタグ付け環境がどのようなものであっても、T のコンポーネント a、b、c に付与されたタグには影響しません。T が自動タグ付け環境で定義され、E が自動タグ付け環境で定義されていない場合でも、T のコンポーネント a、b、c には自動タグ付けが適用されます。
+
+>注 3 – シーケンス型が「COMPONENTS OF Type」の「Type」として出現する場合、その中の「ComponentType」の各出現は、参照元のシーケンス型に自動タグ付けが適用される可能性に先立って、25.5 を適用することによって複製されます。したがって、以下のケースでは、
+~~~
+T ::= SEQUENCE { a Ta, b SEQUENCE { b1 T1, b2 T2, b3 T3}, c Tc }
+W ::= SEQUENCE { x Wx, COMPONENTS OF T, y Wy }
+~~~
+>W が自動タグ付け環境で定義されている場合、T 内の a、b、c のタグは W 内の a、b、c のタグと同じである必要はありませんが、b1、b2、b3 のタグは T と W の両方で同じです。つまり、自動タグ付け変換は、特定の「ComponentTypeLists」に対して一度だけ適用されます。
+
+>注 4 – サブタイピングは自動タグ付けに影響を与えません。
+
+>注記5 – 自動タグ付けが有効な場合、拡張挿入ポイント（3.8.35参照）以外の場所に新しいコンポーネントを挿入すると、タグ変更の副作用により他のコンポーネントが変更され、旧バージョンの仕様との相互運用性に問題が生じる可能性があります。
+
+**25.11** OPTIONALまたはDEFAULTが指定されている場合、新しい型の値から対応する値を省略することができます。
+
+**25.12** DEFAULTが指定されている場合、その型の値の省略は、「Value」で定義された値の挿入と全く同じとみなされます。この値は、「NamedType」生成シーケンス内の「Type」で定義された型の値を表す値表記でなければなりません。
+
+**25.13** 「ExtensionAdditionGroup」（すべてのコンポーネントをまとめて）に対応する値はオプションです。ただし、そのような値が存在する場合は、括弧で囲まれた「ComponentTypeList」内のOPTIONALまたはDEFAULTとマークされていないコンポーネントに対応する値が存在しなければなりません。
+
+**25.14** 「ComponentTypeLists」のすべての「NamedType」生成シーケンス内の「識別子」（COMPONENTS OF の展開によって得られる識別子と合わせて）は、すべて異なるものでなければならない。
+
+**25.15** 特定の拡張追加型の値を指定してはならない。ただし、その拡張追加型と拡張ルートの間に論理的に位置する、OPTIONAL または DEFAULT とマークされていないすべての拡張追加型の値が指定されている場合を除く。
+
+>注 1 – 拡張追加によって型が拡張ルート（バージョン 1）からバージョン 2、そしてバージョン 3 へと拡張された場合、バージョン 3 からの追加がエンコーディング内に存在するには、バージョン 2 で OPTIONAL または DEFAULT とマークされていないすべての追加がエンコーディング内に存在する必要がある。
+
+>注2 – 拡張追加であるが「ExtensionAdditionGroup」に含まれない「ComponentType」は、OPTIONALまたはDEFAULTとマークされていない場合、常にエンコードする必要があります。ただし、その抽象値が、その「ComponentType」が定義されていない以前のバージョンの抽象構文を使用している送信者から中継されている場合は除きます。
+
+>注3 – 「ExtensionAdditionGroup」プロダクションの使用が推奨される理由は次のとおりです。
+> * a) エンコード規則（例：PER）に応じて、よりコンパクトなエンコードが可能になる。
+> * b) 構文がより正確であるため、「ExtensionAdditionList」で定義され、OPTIONALまたはDEFAULTとマークされていない型の値は、それが定義されている拡張追加グループがエンコードされている場合、常にエンコードに含まれるべきであることが明確になる（注1と比較）。
+> * c) 構文により、「ExtensionAdditionList」内のどの型がグループとしてアプリケーションによってサポートされる必要があるかが明確になる。
+
+**25.16** 「VersionNumber」は、モジュール内のすべての「ExtensionAdditions」および「ExtensionAdditionAlternatives」が「VersionNumber」を持つ「ExtensionAdditionGroup」または「ExtensionAdditionAlternativesGroup」である場合にのみ使用されます。
+「ExtensionAdditionGroup」の各「VersionNumber」の「number」は2以上で、挿入ポイント内の先行する「ExtensionAdditionGroup」の「number」よりも大きくなければなりません。
+
+>注1 - ここで使用される規則では、拡張追加グループがない仕様はバージョン1であり、したがって最初に追加される拡張追加グループの番号は2以上になります。「ExtensionAdditions」に単一の「ExtensionAddition」が必要な場合、「ExtensionAdditionGroup」は単一の「ExtensionAddition」と共に使用できます。
+
+>注 2 – 「VersionNumber」の使用に関する制限は、単一のモジュール内でのみ適用され、インポートされた型には制約を課しません。
+
+**25.17** すべてのシーケンス型には、ユニバーサルクラス番号16のタグが付けられます。
+
+>注 – シーケンス型は、シーケンス型と同じタグが付けられます（26.2 を参照）。
+
+**25.18** シーケンス型の値を定義する表記法は「SequenceValue」とし、「XMLValue」として使用する場合は「XMLSequenceValue」とします。これらの表記法は以下のとおりです。
+~~~
+SequenceValue ::=
+    "{" ComponentValueList "}"
+|   "{" "}"
+ComponentValueList ::=
+    NamedValue
+|   ComponentValueList "," NamedValue
+XMLSequenceValue ::=
+    XMLComponentValueList
+|   empty
+XMLComponentValueList ::=
+    XMLNamedValue
+|   XMLComponentValueList XMLNamedValue
+~~~
+
+**25.19** 「{」「}」または「empty」表記は、以下の場合にのみ使用するものとする。
+ * a) 「SequenceType」内のすべての「ComponentType」シーケンスがDEFAULTまたはOPTIONALとマークされており、すべての値が省略されている場合。または
+ * b) 型表記がSEQUENCE{}である場合。
+
+**25.20** 「SequenceType」内のOPTIONALまたはDEFAULTとマークされていない各「NamedType」に対して、1つの「NamedValue」または「XMLNamedValue」が存在し、値は対応する「NamedType」シーケンスと同じ順序でなければならない。
+
+## 26 シーケンス型（sequence-of type）の表記法
+**26.1** 別の型からシーケンス型（3.8.68 参照）を定義する表記法は、「SequenceOfType」とする。
+~~~
+SequenceOfType ::= SEQUENCE OF Type | SEQUENCE OF NamedType
+~~~
+>注 – XML 値表記法において「SequenceOfType」のXMLタグ名に大文字の頭文字が必要な場合は、最初の選択肢を用いる。（この場合、XMLタグ名は「Type」の名前から生成される。）
+
+**26.2** すべてのシーケンス型は、ユニバーサルクラス 16 のタグを持つ。
+>注 – シーケンス型は、シーケンス型（25.17 参照）と同じタグを持つ。
+
+**26.3** シーケンス型の値を定義する表記法は「SequenceOfValue」とする。「XMLValue」として使用する場合は「XMLSequenceOfValue」とする。これらの表記法は以下のとおりである。
+~~~
+SequenceOfValue ::=
+    "{" ValueList "}"
+|   "{" NamedValueList "}"
+|   "{" "}"
+ValueList ::=
+    Value
+|   ValueList "," Value
+NamedValueList ::=
+    NamedValue
+|   NamedValueList "," NamedValue
+XMLSequenceOfValue ::=
+    XMLValueList
+|   XMLDelimitedItemList
+|   empty
+XMLValueList ::=
+    XMLValueOrEmpty
+|   XMLValueOrEmpty XMLValueList
+XMLValueOrEmpty ::=
+    XMLValue
+|   "<" & NonParameterizedTypeName "/>"
+XMLDelimitedItemList ::=
+    XMLDelimitedItem
+|   XMLDelimitedItem XMLDelimitedItemList
+XMLDelimitedItem ::=
+    "<" & NonParameterizedTypeName ">" XMLValue
+        "</" & NonParameterizedTypeName ">"
+|   "<" & identifier ">" XMLValue "</" & identifier ">"
+~~~
+「{」「}」または「empty」表記は、「SequenceOfValue」または「XMLSequenceOfValue」が空リストの場合に使用されます。
+
+>注記 – これらの値の順序に意味的な意味を持たせる場合があります。
+
+26.4 コンポーネントの「XMLValue」が「empty」の場合、そのコンポーネントの値を表すために「XMLValueOrEmpty」の2番目の選択肢が選択されます。
+
+>注記 – これは、SEQUENCE OF NULLの場合にのみ適用されます。
+
+26.5 「XMLValueList」または「XMLDelimitedItemList」生成規則は、表5の列2に従って使用されます。ここで、コンポーネントの「Type」は列1に記載されています。
+
+表5 ASN.1型の「XMLSequenceOfValue」および「XMLSetOfValue」表記
+|ASN.1 型|XML値表記|
+|-----|------|
+|BitStringType |XMLDelimitedItemList|
+|BooleanType |26.6参照|
+|CharacterStringType |XMLDelimitedItemList|
+|ChoiceType |XMLValueList|
+|EmbeddedPDVType |XMLDelimitedItemList|
+|EnumeratedType |26.7参照|
+|ExternalType |XMLDelimitedItemList|
+|InstanceOfType |ITU-T勧告X.681 \| ISO/IEC 8824-2、C.9を参照|
+|IntegerType |XMLDelimitedItemList|
+|IRIType |XMLDelimitedItemList|
+|NullType |XMLValueList|
+|ObjectClassFieldType|ITU-T勧告X.681 \| ISO/IEC 8824-2、14.10および14.11を参照|
+|ObjectIdentifierType |XMLDelimitedItemList|
+|OctetStringType |XMLDelimitedItemList|
+|RealType|XMLDelimitedItemList|
+|RelativeIRIType |XMLDelimitedItemList|
+|RelativeOIDType|XMLDelimitedItemList|
+|SequenceType|XMLDelimitedItemList|
+|SequenceOfType |XMLDelimitedItemList|
+|SetType |XMLDelimitedItemList|
+|SetOfType|XMLDelimitedItemList|
+|PrefixedType |26.10.1参照|
+|UsefulType (GeneralizedTime) |XMLDelimitedItemList|
+|UsefulType (UTCTime) |XMLDelimitedItemList|
+|UsefulType (ObjectDescriptor) |XMLDelimitedItemList|
+|TypeFromObject |ITU-T勧告X.681 \| ISO/IEC 8824-2、15.6を参照|
+|ValueSetFromObjects|ITU-T勧告X.681 \| ISO/IEC 8824-2、15.6を参照|
+
+**26.6** ブール型の値に「EmptyElementBoolean」を使用する場合は「XMLValueList」を使用し、それ以外の場合は「XMLDelimitedItemList」を使用します。
+
+**26.7** 列挙型の値に「EmptyElementEnumerated」を使用する場合は「XMLValueList」を使用し、それ以外の場合は「XMLDelimitedItemList」を使用します。
+
+**26.8** 構成要素の「Type」が「DefinedType」である場合、「XMLSequenceOfValue」表記を決定する型は、「DefinedType」によって参照される型とする（14.1 参照）。
+
+**26.9** 「XMLDelimitedItem」の2番目の選択肢は、「SequenceOfType」に「識別子」が含まれる場合にのみ使用され、「XMLDelimitedItem」の「識別子」はその「識別子」とする。
+
+**26.10** 「XMLDelimitedItem」の最初の選択肢を使用する場合、sequence-of型の構成要素（「TypePrefix」の出現を無視した後）が「typereference」または「ExternalTypeReference」である場合、「NonParameterizedTypeName」はそれぞれ「ExternalTypeReference」の「typereference」または「typereference」とする。それ以外の場合は、表4に規定され、コンポーネントの組み込み型に対応する「xmlasn1typename」とする。
+
+**26.10.1** コンポーネントの「Type」が「PrefixedType」である場合、「XMLSequenceOfValue」の代替値および「xmlasn1typename」（必要な場合）を決定する型は、「PrefixedType」の「Type」とする（31.1.5参照）。コンポーネント自体が「PrefixedType」、「ConstrainedType」、または「SelectionType」である場合、26.10のこれらの項は再帰的に適用される。
+
+**26.10.2** コンポーネントの「Type」が「C​​onstrainedType」である場合、「XMLSequenceOfValue」の代替値および「xmlasn1typename」（必要な場合）を決定する型は、「ConstrainedType」の「Type」とする（49.1参照）。これがそれ自体「PrefixedType」、「ConstrainedType」、または「SelectionType」である場合、26.10のこれらのサブクロースは再帰的に適用されるものとする。
+
+**26.10.3** コンポーネントの「Type」が「SelectionType」である場合、「XMLSequenceOfValue」の代替と「xmlasn1typename」（必要な場合）表記を決定する型は、「SelectionType」によって参照される型とする（条項30を参照）。これがそれ自体「PrefixedType」、「ConstrainedType」、または「SelectionType」である場合、26.10のこれらのサブクロースは再帰的に適用されるものとする。
+
+**26.11** 「SequenceOfType」の最初の代替が使用される場合、「SequenceOfValue」の最初の代替が使用されるものとする。 「SequenceOfValue」の「ValueList」内の各「Value」、および「XMLSequenceOfValue」の選択肢内の各「XMLValue」は、「SequenceOfType」で指定された型でなければなりません。
+
+**26.12** 「SequenceOfType」の2番目の選択肢が使用される場合、「SequenceOfValue」の2番目の選択肢が使用され、「NamedValueList」内の各「NamedValue」には、「SequenceOfType」の「NamedType」で指定された型の「Value」が含まれます。「NamedValue」の「識別子」は、「SequenceOfType」の「NamedType」の「識別子」と同じでなければなりません。
+
