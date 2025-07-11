@@ -17,36 +17,58 @@ OSIネットワークとシステムの側面 - 抽象構文記法1 (ASN.1)
 
 ITU-T Xシリーズ勧告
 データネットワーク、オープンシステム通信およびセキュリティ
-|                                     |                           |           |
-|-------------------------------------|---------------------------|-----------|
-|**PUBLIC DATA NETWORKS**             |公共データネットワーク       |           |
-| Services and facilities             |                           |           |
-|**OPEN SYSTEMS INTERCONNECTION**     |オープンシステム相互接続      |           |
-|**INTERWORKING BETWEEN NETWORKS**    |ネットワーク間の相互運用      |           |
-| General                             | 全般                       |X.300-X.349|
-| Satellite data transmission systems |衛星データ伝送システム        |X.350-X.369|
-| IP-based networks                   | IPベースのネットワーク       |X.370-X.379|
-|MESSAGE HANDLING SYSTEMS             |メッセージ処理システム        |X.400-X.499|
-|DIRECTORY                            |ディレクトリ                 |X.500-X.599|
-|**OSI NETWORKING AND SYSTEM ASPECTS**|OSIネットワークとシステムの側面|           |
-| Networking                          | ネットワーキング             |X.600-X.629|
-| Efficiency                          | 効率                        |X.630-X.639|
-| Quality of service                  | サービス品質                |X.640-X.649|
-| Naming Addressing and Registration  | 命名、住所、登録             |X.650-X.679|
-| Abstract Syntax Notation One (ASN.1)| **抽象構文記法1（ASN.1）**   |X.680-X.699|
-|**OSI MANAGEMENT**                   |OSI管理                      |           |
-|**SECURITY**                         |安全                         |X.800-X.849|
-|**OSI APPLICATIONS**                 |OSIアプリケーション           |           |
-|**OPEN DISTRIBUTED PROCESSING**      |オープン分散処理              |X.900-X.999|
-|**INFORMATION AND NETWORK SECURITY** |情報とネットワークセキュリティ |X.1000-X.1099|
-|**SECURE APPLICATIONS AND SERVICES(1)**|安全なアプリケーションとサービス(1)|X.1100-X.1199|
-|**CYBERSPACE SECURITY**                |サイバースペースセキュリティ       |X.1200-X.1299|
-|**SECURE APPLICATIONS AND SERVICES(2)**|安全なアプリケーションとサービス(2)|X.1300-X.1499|
-|**CYBERSECURITY INFORMATION EXCHANGE**|サイバーセキュリティ情報交換        |X.1500-X.1599|
-|**CLOUD COMPUTING SECURITY**          |クラウドコンピューティングのセキュリティ|X.1600-X.1699|
-|**QUANTUM COMMUNICATION**             |量子通信                          |X.1700-X.1729|
-|**DATA SECURITY**                     |データセキュリティ               |X.1750-X.1799|
-|**5G SECURITY**                       |5Gセキュリティ                  |X.1800-X.1819|
+|                                            |                                  |            |
+|--------------------------------------------|----------------------------------|-----------|
+|**PUBLIC DATA NETWORKS**                    |公共データネットワーク              |           |
+| Services and facilities                    | サービスと設備                    |X.1-X.19   |
+| Interfaces                                 | インターフェース                  |X.20-X.49  |
+| Transmission, signalling and switching     | 伝送、信号、交換                  |X.50-X.89  |
+| Network aspects                            | ネットワークの側面                |X.90-X.149 |
+| Maintenance                                | メンテナンス                      |X.150-X.179|
+| Administrative arrangements                | 運営上の取り決め                  |X.180-X.199|
+|**OPEN SYSTEMS INTERCONNECTION**            |オープンシステム相互接続            |           |
+| Model and notation                         | モデルと表記法                    |X.200-X.209|
+| Service definitions                        | サービス定義                      |X.210-X.219|
+| Connection-mode protocol specifications    | 接続モードプロトコル仕様           |X.220-X.229|
+| Connectionless-mode protocol specifications| コネクションレスモードプロトコル仕様|X.230-X.239|
+| PICS proformas                             | PICSプロフォーマ                  |X.240-X.259|
+| Protocol Identification                    | プロトコル識別                    |X.260-X.269|
+| Security Protocols                         | セキュリティプロトコル             |X.270-X.279|
+| Layer Managed Objects                      | レイヤー管理オブジェクト           |X.280-X.289|
+| Conformance testing                        | 適合性テスト                      |X.290-X.299|
+|**INTERWORKING BETWEEN NETWORKS**           |ネットワーク間の相互運用            |           |
+| General                                    | 全般                             |X.300-X.349|
+| Satellite data transmission systems        |衛星データ伝送システム              |X.350-X.369|
+| IP-based networks                          | IPベースのネットワーク            |X.370-X.379|
+|MESSAGE HANDLING SYSTEMS                    |メッセージ処理システム             |X.400-X.499|
+|DIRECTORY                                   |ディレクトリ                       |X.500-X.599|
+|**OSI NETWORKING AND SYSTEM ASPECTS**       |OSIネットワークとシステムの側面       |           |
+| Networking                                 | ネットワーキング                       |X.600-X.629|
+| Efficiency                                 | 効率                                  |X.630-X.639|
+| Quality of service                         | サービス品質                           |X.640-X.649|
+| Naming Addressing and Registration         | 命名、住所、登録                       |X.650-X.679|
+| Abstract Syntax Notation One (ASN.1)       | **抽象構文記法1（ASN.1）**             |X.680-X.699|
+|**OSI MANAGEMENT**                          |OSI管理                                    |           |
+| Systems management framework and architecture | システム管理フレームワークとアーキテクチャ |X.700-X.709|
+| Management communication service and protocol | 管理通信サービスとプロトコル             |X.710-X.719|
+| Structure of management information           | 管理情報の構造                          |X.720-X.729|
+| Management functions and ODMA functions      | 管理機能とODMA機能                       |X.730-X.799|
+|**SECURITY**                                 |安全                                      |X.800-X.849|
+|**OSI APPLICATIONS**                         |OSIアプリケーション                       |           |
+| Commitment, concurrency and recovery        | コミットメント、同時実行性、回復    |X.850-X.859|
+| Transaction processing                      | トランザクション処理               |X.860-X.879|
+| Remote operations                           | リモート操作                      |X.880-X.889|
+| Generic applications of ASN.1               | ASN.1の一般的なアプリケーション    |X.890-X.899|
+|**OPEN DISTRIBUTED PROCESSING**      |オープン分散処理                           |X.900-X.999|
+|**INFORMATION AND NETWORK SECURITY** |情報とネットワークセキュリティ              |X.1000-X.1099|
+|**SECURE APPLICATIONS AND SERVICES(1)**|安全なアプリケーションとサービス(1)       |X.1100-X.1199|
+|**CYBERSPACE SECURITY**                |サイバースペースセキュリティ              |X.1200-X.1299|
+|**SECURE APPLICATIONS AND SERVICES(2)**|安全なアプリケーションとサービス(2)       |X.1300-X.1499|
+|**CYBERSECURITY INFORMATION EXCHANGE**|サイバーセキュリティ情報交換              |X.1500-X.1599|
+|**CLOUD COMPUTING SECURITY**          |クラウドコンピューティングのセキュリティ   |X.1600-X.1699|
+|**QUANTUM COMMUNICATION**             |量子通信                                |X.1700-X.1729|
+|**DATA SECURITY**                     |データセキュリティ                       |X.1750-X.1799|
+|**5G SECURITY**                       |5Gセキュリティ                           |X.1800-X.1819|
 
 ## 概要
 ITU-T勧告X.680 | ISO/IEC 8824-1は、情報データの構文を定義するための抽象構文記法1（ASN.1）と呼ばれる記法を提供しています。この記法は、いくつかの単純なデータ型を定義し、これらの型を参照し、それらの型の値を指定するための記法を規定しています。
@@ -55,6 +77,9 @@ ASN.1記法は、情報の伝送方法にいかなる制約も課すことなく
 ## 履歴
 | 版   | 勧告                     | 承認       | 勉強会 | 固有ID                                                        |
 | --- | ------------------------ | ---------- | --- | --------------------------------------------------------------- |
+|     | ...                      |            |     |                                                                 |
+| 3.0 | ITU-T X.680              | 2002-07-14 | 17  | [11.1002/1000/6085](https://handle.itu.inu/11.1002/1000/6085)   |
+|     | ...                      |            |     |                                                                 |
 | 4.0 | ITU-T X.680              | 2008-11-13 | 17  | [11.1002/1000/9604](https://handle.itu.inu/11.1002/1000/9604)   |
 | 4.1 | ITU-T X.680 (2008) Cor.1 | 2011-10-14 | 17  | [11.1002/1000/11376](https://handle.itu.inu/11.1002/1000/11376) |
 | 4.2 | ITU-T X.680 (2008) Cor.2 | 2014-03-01 | 17  | [11.1002/1000/12114](https://handle.itu.inu/11.1002/1000/12114) |
@@ -1996,13 +2021,13 @@ Enumeration ::= EnumerationItem | EnumerationItem "," Enumeration
 EnumerationItem ::= identifier | NamedNumber
 ~~~
 
->注1 – 「EnumeratedType」の各値には、異なる整数に関連付けられた識別子が付与されます。ただし、値自体には整数の意味は想定されていません。「EnumerationItem」の代替として「NamedNumber」を指定することで、値の表現を制御でき、互換性のある拡張を容易にすることができます。
+>注1 – 「EnumeratedType」の各値には、異なる整数に関連付けられたidentifier(識別子)が付与されます。ただし、値自体には整数の意味は想定されていません。「EnumerationItem」の代替として「NamedNumber」を指定することで、値の表現を制御でき、互換性のある拡張を容易にすることができます。
 
 >注2 – 「RootEnumeration」内の「NamedNumber」内の数値は、必ずしも順序付けまたは連続している必要はなく、
 「AdditionalEnumeration」内の「NamedNumber」内の数値は順序付けされていますが、必ずしも連続している必要はありません。
 
-**20.2** 各「NamedNumber」について、「識別子」および「SignedNumber」は、「Enumeration」内の他のすべての「識別子」および「SignedNumber」と異なる必要があります。19.2項および19.4項は、各「NamedNumber」にも適用されます。
-**20.3** 「識別子」である各「EnumerationItem」（「EnumeratedType」内）には、それぞれ異なる非負整数が連続的に割り当てられます。「RootEnumeration」には、0から始まる連続する整数が割り当てられますが、「NamedNumber」である「EnumerationItem」で使用される整数は除きます。
+**20.2** 各「NamedNumber」について、「identifier」(識別子)および「SignedNumber」は、「Enumeration」内の他のすべての「identifier」(識別子)および「SignedNumber」と異なる必要があります。19.2項および19.4項は、各「NamedNumber」にも適用されます。
+**20.3** 「identifier」(識別子)である各「EnumerationItem」（「EnumeratedType」内）には、それぞれ異なる非負整数が連続的に割り当てられます。「RootEnumeration」には、0から始まる連続する整数が割り当てられますが、「NamedNumber」である「EnumerationItem」で使用される整数は除きます。
 
 >注：整数値は、符号化規則の定義を支援するために「EnumerationItem」に関連付けられます。ASN.1仕様では、それ以外の目的では使用されません。
 
@@ -2016,7 +2041,7 @@ C ::= ENUMERATED {a, b(3), ..., c(1)} -- valid, 'c' = 1
 D ::= ENUMERATED {a, b, ..., c(2)} -- valid, 'c' = 2
 ~~~
 
-**20.6** 「AdditionalEnumeration」代替項目における最初の「EnumerationItem」に関連付けられた値は、「識別子」（「NamedNumber」ではない）であり、「RootEnumeration」に定義されていない「EnumerationItem」のうち、それより小さい値でなければなりません。また、「AdditionalEnumeration」内の先行するすべての「EnumerationItem」（もしあれば）のうち、それより小さい値でなければなりません。例えば、以下の例はすべて有効です。
+**20.6** 「AdditionalEnumeration」代替項目における最初の「EnumerationItem」に関連付けられた値は、「identifier」(識別子)（「NamedNumber」ではない）であり、「RootEnumeration」に定義されていない「EnumerationItem」のうち、それより小さい値でなければなりません。また、「AdditionalEnumeration」内の先行するすべての「EnumerationItem」（もしあれば）のうち、それより小さい値でなければなりません。例えば、以下の例はすべて有効です。
 ~~~
 A ::= ENUMERATED {a, b, ..., c} -- c = 2
 B ::= ENUMERATED {a, b, c(0), ..., d} -- d = 3
@@ -2038,6 +2063,215 @@ TextEnumerated ::= identifier
 
 **20.9** 「XMLValueAssignment」に「EmptyElementEnumerated」が出現する場合、その「XMLValueAssignment」には「TextEnumerated」は出現しないものとする。
 
-**20.10** 「EnumeratedValue」および「XMLEnumeratedValue」の2つの選択肢における「識別子」は、その値が関連付けられている「EnumeratedType」シーケンス内の「識別子」と等しくなければならない。
+**20.10** 「EnumeratedValue」および「XMLEnumeratedValue」の2つの選択肢における「identifier」(識別子)は、その値が関連付けられている「EnumeratedType」シーケンス内の「identifier」と等しくなければならない。
 
-**20.11** 列挙型の値表記のインスタンス内において、「Enumeration」の「識別子」と参照名の両方である名前が出現した場合、その名前は「識別子」として解釈されるものとする。
+**20.11** 列挙型の値表記のインスタンス内において、「Enumeration」の「identifier」と参照名の両方である名前が出現した場合、その名前は「identifier」として解釈されるものとする。
+
+## 21 実数型の表記法 Notation for the real type
+
+**21.1** 実数(real)型（3.8.60 参照）は、「RealType」という表記法で参照されるものとする。
+~~~
+RealType ::= REAL
+~~~
+
+**21.2** 実数型は、ユニバーサルクラス 9 のタグを持つ。
+
+**21.3** 実数型の抽象値は、特殊値 PLUS-INFINITY、MINUS-INFINITY、および NOT-A-NUMBER と、プラスゼロまたはマイナスゼロのいずれかで構成される実数、あるいは 3 つの整数 M、B、E を含む以下の式で指定できる実数である。
+
+>$M ✕ B^E$
+
+ここで、M（非ゼロ）は仮数部(mantissa)、B（2または10）は底(base)、Eは指数(exponent)と呼ばれます。B = 2（「底」2の抽象値）とB = 10（「底」10の抽象値）の値は、異なる抽象値として定義されます。それ以外の場合、同じ数値に評価されるM ✕ $B^E$の値は、単一の抽象値となります。
+
+>注 – マイナスゼロとプラスゼロは、数学的なゼロに対する2つの異なる抽象値であり、「底」2と「底」10の抽象値は、他のすべての実数に対する異なる抽象値です。
+
+**21.4** 実数型には、実数型の数値の値とサブタイプの表記（実数型の特殊値とプラスゼロおよびマイナスゼロの表記に加えて）をサポートするために使用される関連型があります。
+
+>注記 – 符号化規則は、符号化を指定するために使用される異なる型を定義する場合もあれば、関連付けられた型を参照せずに符号化を指定する場合もあります。特に、BERおよびPERの符号化は、「基数」が10の場合は2進化10進数（BCD）符号化を提供し、「基数」が2の場合はハードウェア浮動小数点表現との間の効率的な変換を可能にする符号化を提供します。
+
+**21.5** 数値の値定義（およびサブタイプ化の目的）に関連付けられた型は、以下のとおりです（規範的なコメント付き）。
+~~~
+SEQUENCE {
+mantissa INTEGER,
+base INTEGER (2|10),
+exponent INTEGER
+-- The associated mathematical real number is "mantissa"
+-- multiplied by "base" raised to the power "exponent"
+-- 関連する数学的実数は、「仮数」に「基数」を掛けて
+-- 「指数」乗したものです。
+}
+~~~
+>注1 – 「基数」2と「基数」10で表される値は、たとえ同じ実数値として評価されたとしても、異なる抽象値とみなされ、異なるアプリケーション・セマンティクスを持つ場合があります。
+>注2 – 表記法 REAL (WITH COMPONENTS { ... , base (10)}) は、値の集合を「基数」10の数値に制限するために使用できます（「基数」2の数値についても同様です）。この表記法には、関連付けられた型で表現できない値（特殊な実数およびプラスマイナスゼロ）は含まれません。必要に応じて、集合演算を使用してこれらの値を加算できます。
+>注3 – この型は、一般的な浮動小数点ハードウェアに格納できる任意の数値、および有限の文字10進数表現を持つ任意の数値の正確な有限表現を保持できます。
+
+**21.6** 実数型の値は「RealValue」という表記法で定義されるものとする。また、「XMLValue」内で使用される場合は「XMLRealValue」という表記法で定義されるものとする。
+~~~
+RealValue ::=
+    NumericRealValue
+|   SpecialRealValue
+NumericRealValue ::=
+    realnumber
+|   "-" realnumber
+|   SequenceValue
+SpecialRealValue ::=
+    PLUS-INFINITY
+|   MINUS-INFINITY
+|   NOT-A-NUMBER
+~~~
+>注意 – 「NumericRealValue」の3番目の選択肢は、プラスゼロまたはマイナスゼロの値には使用できません。これらの抽象的な値は、それぞれ1番目または2番目の選択肢のいずれかを使用して指定され、「realnumber」には単一の「0」文字が使用されます。
+~~~
+XMLRealValue ::=
+    XMLNumericRealValue | XMLSpecialRealValue
+XMLNumericRealValue ::=
+    realnumber
+|   "-" & realnumber
+XMLSpecialRealValue ::=
+    EmptyElementReal
+|   TextReal
+EmptyElementReal ::=
+    "<" & PLUS-INFINITY "/>"
+|   "<" & MINUS-INFINITY "/>"
+|   "<" & NOT-A-NUMBER "/>"
+TextReal ::=
+    "INF"
+|   "-" & "INF"
+|   "NaN"
+~~~
+
+**21.7** 「XMLValueAssignment」に「EmptyElementReal」が出現する場合、その「XMLValueAssignment」には「TextReal」は出現しないものとする。
+
+**21.8** 「realnumber」表記が使用される場合、それは対応する「基数」10の抽象値、またはプラスゼロを表す。
+「realnumber」値の前に「-」が付く場合、それは対応する「基数」10の抽象値で、負の数、またはマイナスゼロを表す。「RealType」が「基数」2に制限されている場合、「realnumber」または「-」の「realnumber」は、「realnumber」で指定された10進数値、または正確な表現が不可能な場合はローカルに定義された精度に対応する「基数」2の抽象値を表す。
+
+## 22 ビット文字列型の表記法
+**22.1** ビット文字列型（3.8.7 参照）は、「BitStringType」という表記法で参照されるものとする。
+~~~
+BitStringType ::=
+    BIT STRING
+|   BIT STRING "{" NamedBitList "}"
+NamedBitList ::=
+    NamedBit
+|   NamedBitList "," NamedBit
+NamedBit ::=
+    identifier "(" number ")"
+|   identifier "(" DefinedValue ")"
+~~~
+
+**22.2** ビット列の最初のビットは先頭ビットと呼ばれます。ビット列の最後のビットは末尾ビットと呼ばれます。
+
+>注記 – この用語は、値の表記法を規定し、符号化規則を定義する際に使用されます。
+
+**22.3** 「DefinedValue」は、整数型の非負値への参照とします。
+
+**22.4** 「NamedBitList」に出現する各「数値」または「DefinedValue」の値はそれぞれ異なり、ビット列値内の識別ビットの番号を表します。ビット列の先頭ビットは「数値」のゼロで識別され、後続のビットは連続する値を持ちます。
+
+**22.5** 「NamedBitList」に出現する各「識別子」はそれぞれ異なります。
+
+>注記 1 – 「NamedBitList」における「NamedBit」生成シーケンスの順序は重要ではありません。
+
+>注2 – 「NamedBitList」内に出現する「識別子」は「NamedBit」に関連付けられた値を指定するために使用できないため、「DefinedValue」が「IntegerValue」と誤って解釈されることはありません。したがって、以下の場合：
+~~~
+a INTEGER ::= 1
+T1 ::= INTEGER { a(2) }
+T2 ::= BIT STRING { a(3), b(a) }
+~~~
+最後に出現する a は、2番目または3番目の a への参照ではないため、値 1 を表します。
+
+**22.6** 「NamedBitList」の存在は、この型の抽象値の集合には影響を与えません。名前付きビット以外のビットが1である値は許可されます。
+
+**22.7** ビット文字列型の定義に「NamedBitList」が使用される場合、ASN.1エンコード規則では、エンコードまたはデコードされる値の末尾の0ビットを任意に追加（または削除）できます。したがって、アプリケーション設計者は、末尾の0ビットの数のみが異なる値に異なるセマンティクスが関連付けられていないことを確認する必要があります。
+
+**22.8** この型には、ユニバーサルクラス3のタグが付けられています。
+
+**22.9** ビット文字列型の値は、「BitStringValue」という表記法で定義するか、「XMLValue」として使用する場合は「XMLBitStringValue」という表記法で定義します。これらの生成規則は次のとおりです。
+~~~
+BitStringValue ::=
+    bstring
+|   hstring
+|   "{" IdentifierList "}"
+|   "{" "}"
+|   CONTAINING Value
+IdentifierList ::=
+    identifier
+|   IdentifierList "," identifier
+XMLBitStringValue ::=
+    XMLTypedValue
+|   xmlbstring
+|   XMLIdentifierList
+|   empty
+XMLIdentifierList ::=
+    EmptyElementList
+|   TextList
+EmptyElementList ::=
+    "<" & identifier "/>"
+|   EmptyElementList "<" & identifier "/>"
+TextList ::=
+    identifier
+|   TextList identifier
+~~~
+**22.10** 「XMLValueAssignment」に「EmptyElementList」が出現する場合、その「XMLValueAssignment」には「TextList」は出現しないものとする。
+
+**22.11** ビット文字列がASN.1型を含みENCODED BYを含まない内容制約を持つ場合を除き、「XMLTypedValue」という代替値を使用してはならない。この代替値を使用する場合、「XMLTypedValue」は内容制約内のASN.1型の値でなければならない。
+
+**22.12** ビット文字列が「NamedBitList」を持つ場合を除き、「XMLIdentifierList」という代替値を使用してはならない。
+
+**22.13** 「BitStringValue」または「XMLBitStringValue」の代替値に含まれる各「識別子」は、その値が関連付けられている「BitStringType」生成シーケンス内の「識別子」と同じでなければならない。
+
+**22.14** 「empty」という代替値は、ビットを含まないビット文字列を表す。
+
+**22.15** ビット文字列に名前付きビットが含まれる場合、「BitStringValue」または「XMLBitStringValue」表記は、「識別子」に対応する番号で指定されたビット位置に1が格納され、その他のビットがすべて0であるビット文字列値を表します。
+
+>注 – 「NamedBitList」を持つ「BitStringType」の場合、「BitStringValue」の「{」「}」生成シーケンスと「XMLBitStringValue」の「empty」は、1ビットを含まないビット文字列を表すために使用されます。
+
+**22.16** 「bstring」または「xmlbstring」表記を使用する場合、ビット文字列値の先頭ビットは左側にあり、末尾ビットは右側にあります。
+
+**22.17** 「hstring」表記を使用する場合、各16進数桁の最上位ビットは、ビット文字列の左端のビットに対応します。
+
+>注記 – この表記法は、符号化規則がビット文字列を転送用のオクテットに分割する方法をいかなる形でも制約するものではない。
+
+**22.18** ビット文字列の値が4ビットの倍数で構成されている場合を除き、「hstring」表記法は使用してはならない。
+例
+~~~
+'A98A'H
+および
+'1010100110001010'B
+~~~
+同じビット文字列値に対する代替表記法です。型が「NamedBitList」を用いて定義されている場合、末尾のゼロ（1つ）は値の一部とならず、したがって値の長さは15ビットとなります。型が「NamedBitList」を用いずに定義されている場合、末尾のゼロは値の一部とされ、したがって値の長さは16ビットとなります。
+
+**22.19** CONTAINING という代替表記法は、ビット文字列型に CONTAINING を含む内容制約がある場合にのみ使用できます。その場合、「値」は「ContentsConstraint」における「型」の値を表す値表記法となります（ITU-T X.682 | ISO/IEC 8824-3、第11節を参照）。
+
+>注 – この値表記法は、ITU-T X.682 | の規定により、サブタイプ制約に出現することはできません。 ISO/IEC 8824-3 の 11.3 節では、「ContentsConstraint」の後にさらなる制約を禁止しており、上記のテキストでは、ガバナーが「ContentsConstraint」を持たない限り、その使用を禁止しています。
+
+**22.20** ビット文字列型に ENCODED BY を含まないコンテンツ制約がある場合は、CONTAINING 代替手段を使用する必要があります。
+
+## 23 オクテット文字列型の表記法
+
+**23.1** オクテット文字列型（3.8.55 参照）は、「OctetStringType」という表記法で参照されるものとする。
+~~~
+OctetStringType ::= OCTET STRING
+~~~
+**23.2** この型は、ユニバーサルクラス番号 4 のタグを持つ。
+**23.3** オクテット文字列型の値は、「OctetStringValue」という表記法で定義されるものとする。また、「XMLValue」として使用する場合は、「XMLOctetStringValue」という表記法で定義されるものとする。これらの表記法は以下のとおりである。
+~~~
+OctetStringValue ::=
+    bstring
+|   hstring
+|   CONTAINING Value
+XMLOctetStringValue ::=
+    XMLTypedValue
+|   xmlhstring
+~~~
+**23.4** オクテット文字列が ASN.1 型を含み、かつ ENCODED BY を含まない内容制約を持つ場合を除き、「XMLTypedValue」という表記法は使用してはならない。この代替表現を使用する場合、「XMLTypedValue」はコンテンツ制約におけるASN.1型の値とします。
+
+**23.5** オクテット文字列の符号化規則を規定する際には、オクテットは「先頭オクテット」および「末尾オクテット」という用語で参照され、オクテット内のビットは「最上位ビット」および「最下位ビット」という用語で参照されます。
+
+**23.6** 「bstring」表記を使用する場合、「bstring」表記の左端ビットは、オクテット文字列値の最初のオクテットの最上位ビットとします。「bstring」が8ビットの倍数でない場合は、次の8の倍数になるように末尾にゼロビットが追加されているものと解釈されます。
+
+**23.7** 「hstring」または「xmlhstring」表記を使用する場合、左端の16進数字は、最初のオクテットの最上位セミオクテットとします。
+
+**23.8** 「hstring」が奇数の16進数である場合、末尾に1桁のゼロを含む16進数を含むものと解釈される。「xmlhstring」は奇数の16進数であってはならない。
+
+**23.9** CONTAINING という選択肢は、オクテット文字列型に CONTAINING を含む内容制約がある場合にのみ使用できる。その場合、「Value」は「ContentsConstraint」における「Type」の値を表す値表記法としなければならない（ITU-T X.682 | ISO/IEC 8824-3、第11節参照）。
+注 – この値表記法は、ITU-T X.682 | の規定により、サブタイプ制約には出現できない。 ISO/IEC 8824-3 の 11.3 節では、「ContentsConstraint」の後に制約を追加することを禁止しており、上記の文面では、ガバナーが「ContentsConstraint」を持たない限り、その使用を禁止しています。
+
+**23.10** ENCODED BY を含まないオクテット文字列型にコンテンツ制約がある場合は、CONTAINING 型を使用してください。
