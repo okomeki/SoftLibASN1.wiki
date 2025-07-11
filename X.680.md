@@ -15,6 +15,39 @@ OSIネットワークとシステムの側面 - 抽象構文記法1 (ASN.1)
 
 ### ITU-T勧告X.680
 
+ITU-T Xシリーズ勧告
+データネットワーク、オープンシステム通信およびセキュリティ
+|                                     |                           |           |
+|-------------------------------------|---------------------------|-----------|
+|**PUBLIC DATA NETWORKS**             |公共データネットワーク       |           |
+| Services and facilities             |                           |           |
+|**OPEN SYSTEMS INTERCONNECTION**     |オープンシステム相互接続      |           |
+|**INTERWORKING BETWEEN NETWORKS**    |ネットワーク間の相互運用      |           |
+| General                             | 全般                       |X.300-X.349|
+| Satellite data transmission systems |衛星データ伝送システム        |X.350-X.369|
+| IP-based networks                   | IPベースのネットワーク       |X.370-X.379|
+|MESSAGE HANDLING SYSTEMS             |メッセージ処理システム        |X.400-X.499|
+|DIRECTORY                            |ディレクトリ                 |X.500-X.599|
+|**OSI NETWORKING AND SYSTEM ASPECTS**|OSIネットワークとシステムの側面|           |
+| Networking                          | ネットワーキング             |X.600-X.629|
+| Efficiency                          | 効率                        |X.630-X.639|
+| Quality of service                  | サービス品質                |X.640-X.649|
+| Naming Addressing and Registration  | 命名、住所、登録             |X.650-X.679|
+| Abstract Syntax Notation One (ASN.1)| **抽象構文記法1（ASN.1）**   |X.680-X.699|
+|**OSI MANAGEMENT**                   |OSI管理                      |           |
+|**SECURITY**                         |安全                         |X.800-X.849|
+|**OSI APPLICATIONS**                 |OSIアプリケーション           |           |
+|**OPEN DISTRIBUTED PROCESSING**      |オープン分散処理              |X.900-X.999|
+|**INFORMATION AND NETWORK SECURITY** |情報とネットワークセキュリティ |X.1000-X.1099|
+|**SECURE APPLICATIONS AND SERVICES(1)**|安全なアプリケーションとサービス(1)|X.1100-X.1199|
+|**CYBERSPACE SECURITY**                |サイバースペースセキュリティ       |X.1200-X.1299|
+|**SECURE APPLICATIONS AND SERVICES(2)**|安全なアプリケーションとサービス(2)|X.1300-X.1499|
+|**CYBERSECURITY INFORMATION EXCHANGE**|サイバーセキュリティ情報交換        |X.1500-X.1599|
+|**CLOUD COMPUTING SECURITY**          |クラウドコンピューティングのセキュリティ|X.1600-X.1699|
+|**QUANTUM COMMUNICATION**             |量子通信                          |X.1700-X.1729|
+|**DATA SECURITY**                     |データセキュリティ               |X.1750-X.1799|
+|**5G SECURITY**                       |5Gセキュリティ                  |X.1800-X.1819|
+
 ## 概要
 ITU-T勧告X.680 | ISO/IEC 8824-1は、情報データの構文を定義するための抽象構文記法1（ASN.1）と呼ばれる記法を提供しています。この記法は、いくつかの単純なデータ型を定義し、これらの型を参照し、それらの型の値を指定するための記法を規定しています。
 ASN.1記法は、情報の伝送方法にいかなる制約も課すことなく、情報の抽象構文を定義する必要がある場合はいつでも適用できます。
