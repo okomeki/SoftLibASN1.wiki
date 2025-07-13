@@ -2546,3 +2546,482 @@ XMLDelimitedItem ::=
 
 **26.12** 「SequenceOfType」の2番目の選択肢が使用される場合、「SequenceOfValue」の2番目の選択肢が使用され、「NamedValueList」内の各「NamedValue」には、「SequenceOfType」の「NamedType」で指定された型の「Value」が含まれます。「NamedValue」の「識別子」は、「SequenceOfType」の「NamedType」の「識別子」と同じでなければなりません。
 
+## 27 集合型(set型)の表記 Notation for set types
+
+**27.1** 他の型からセット型（3.8.72 参照）を定義するための表記法は「SetType」とします。
+~~~
+SetType ::=
+        SET "{" "}"
+    |   SET "{" ExtensionAndException OptionalExtensionMarker "}"
+    |   SET "{" ComponentTypeLists "}"
+~~~
+
+「ComponentTypeLists」、「ExtensionAndException」、および「OptionalExtensionMarker」は25.1で規定されています。
+
+**27.2** 「COMPONENTS OF Type」表記における「Type」は、集合型でなければなりません。「COMPONENTS OF Type」表記は、コンポーネントリストのこの時点で、参照先型のすべてのコンポーネント型（「Type」内に存在する可能性のある拡張マーカーおよび拡張追加を除く）が含まれることを定義するために使用されます。（「COMPONENTS OF Type」における「Type」の「RootComponentTypeList」のみが含まれます。拡張マーカーおよび拡張追加は、「COMPONENTS OF Type」表記では無視されます。）参照先型に適用されたサブタイプ制約は、この変換では無視されます。
+
+>注記 – この変換は、以下の項の要件が満たされる前に論理的に完了します。
+
+**27.3** 集合型内の「ComponentType」型は、すべて異なるタグを持つものとする（31.2 参照）。「ExtensionAdditions」に追加される各新しい「ComponentType」のタグは、「ExtensionAdditions」内の他のコンポーネントのタグよりも正準的に大きいものとする（8.6 参照）。
+
+>注記 – この表記が現れるモジュールの「TagDefault」が AUTOMATIC TAGS である場合、これは 25.8 を適用した結果、実際の「ComponentType」に関係なく実現される。（52.7 も参照。）
+
+**27.4** 節 25.3 および 25.8 から 25.14 は集合型にも適用される。
+
+**27.5** すべての集合型は、ユニバーサルクラス 17 のタグを持つ。
+
+>注記 – 集合型は集合型と同じタグを持つ（28.2 参照）。
+
+**27.6** 集合型における値の順序には意味論的要素は存在しないものとする。
+
+**27.7** 集合型の値を定義する記法は「SetValue」とし、「XMLValue」として使用する場合は「XMLSetValue」とする。これらの記法は以下のとおりである。
+~~~
+SetValue ::=
+        "{" ComponentValueList "}"
+    |   "{" "}"
+XMLSetValue ::=
+        XMLComponentValueList
+    |   empty
+~~~
+
+「ComponentValueList」および「XMLComponentValueList」は25.18で規定されています。
+
+**27.8** 「SetValue」および「XMLSetValue」は、以下の場合にのみそれぞれ「{」「}」および「空」となります。
+ * a) 「SetType」内のすべての「ComponentType」シーケンスがDEFAULTまたはOPTIONALとマークされており、すべての値が省略されている場合、または
+ * b) 型表記がSET{}である場合。
+
+**27.9** 「SetType」内のOPTIONALまたはDEFAULTとマークされていない各「NamedType」に対して、1つの「NamedValue」または「XMLNamedValue」が存在します。
+
+>注 – これらの「NamedValue」または「XMLNamedValue」は任意の順序で出現できます。
+
+## 28 集合型の表記法
+
+**28.1** 別の型から集合型（3.8.73 参照）を定義するための表記法は、「SetOfType」とする。
+~~~
+SetOfType ::=
+       SET OF Type
+   |   SET OF NamedType
+~~~
+
+>注記 – XML値表記法において「SetOfType」のXMLタグ名に大文字の頭文字が必要な場合は、最初の選択肢を使用してください。（この場合、XMLタグ名は「Type」の名前から生成されます。）
+
+**28.2** すべての集合型には、ユニバーサルクラス17番のタグが付けられます。
+
+>注記 – 集合型には、集合型と同じタグが付けられます（27.5を参照）。
+
+**28.3** 集合型の値を定義する表記法は「SetOfValue」とし、「XMLValue」として使用する場合は「XMLSetOfValue」とします。これらの表記法は、
+~~~
+SetOfValue ::=
+       "{" ValueList "}"
+   |   "{" NamedValueList "}"
+   |   "{" "}"
+XMLSetOfValue ::=
+       XMLValueList
+   |   XMLDelimitedItemList
+   |   empty
+~~~
+「ValueList」、「NamedValueList」、および「XMLSetOfValue」の代替値は26.3で規定されており、代替値の選択は「XMLSequenceOfValue」が使用された場合と同じです。「SetOfValue」または「XMLSetOfValue」が空リストの場合、「{」「}」または「empty」表記が使用されます。
+
+>注1 – これらの値の順序に意味的な重要性を持たせるべきではありません。
+
+>注2 – これらの値の順序を保持するためにエンコード規則は必要ありません。
+
+>注3 – set-of型は数学的な値の集合ではありません。したがって、例えばSET OF INTEGERの場合、値{1}と{1 1}は異なる値です。
+
+**28.4** 「SetOfType」の最初の代替値を使用する場合は、「SetOfValue」の最初の代替値を使用する必要があります。 「SetOfValue」の「ValueList」内の各「Value」、および「XMLSetOfValue」の選択肢内の各「XMLValue」は、「SetOfType」で指定された型でなければなりません。
+
+**28.5** 「SetOfType」の2番目の選択肢が使用される場合、「SetOfValue」の2番目の選択肢が使用され、「NamedValueList」内の各「NamedValue」シーケンスには、「SetOfType」の「NamedType」で指定された型の「Value」が含まれます。「NamedValue」の「識別子」は、「SetOfType」の「NamedType」の「識別子」と同じでなければなりません。
+
+## 29 選択型の表記法
+
+**29.1** 他の型から選択型（3.8.14参照）を定義するための表記法は、「ChoiceType」です。
+~~~
+ChoiceType ::= CHOICE "{" AlternativeTypeLists "}"
+AlternativeTypeLists ::=
+        RootAlternativeTypeList
+    |   RootAlternativeTypeList ","
+          ExtensionAndException ExtensionAdditionAlternatives
+          OptionalExtensionMarker
+RootAlternativeTypeList ::= AlternativeTypeList
+ExtensionAdditionAlternatives ::=
+        "," ExtensionAdditionAlternativesList
+    |   empty
+ExtensionAdditionAlternativesList ::=
+        ExtensionAdditionAlternative
+    |   ExtensionAdditionAlternativesList "," ExtensionAdditionAlternative
+ExtensionAdditionAlternative ::=
+        ExtensionAdditionAlternativesGroup
+    |   NamedType
+ExtensionAdditionAlternativesGroup ::=
+        "[[" VersionNumber AlternativeTypeList "]]"
+AlternativeTypeList ::=
+        NamedType
+    |   AlternativeTypeList "," NamedType
+~~~
+
+>注記 – 「T ::= CHOICE { a A }」と A は同じ型ではなく、符号化規則によって異なる型として符号化される可能性があります。
+
+**29.2** 自動タグ付けが選択されたモジュールの定義内に「AlternativeTypeLists」生成規則が出現し（13.3 参照）、かつ「AlternativeTypeList」内の「NamedType」の出現がいずれもテキストタグ付けされた型でない場合（25.2 参照）、自動タグ付け変換は「AlternativeTypeLists」全体に対して選択されます。それ以外の場合は選択されません。
+
+**29.3** 「AlternativeTypeLists」内の「AlternativeTypeList」生成規則で定義された型は、それぞれ異なるタグを持つものとします（31.2 および 52.7 参照）。自動タグ付けが選択された場合、タグがそれぞれ異なるという要件は自動タグ付けの実行後にのみ適用され、常に満たされます。
+
+**29.4** 自動タグ付けが有効で、拡張ルート内の「NamedType」にタグがない場合、「ExtensionAdditionAlternativesList」内の「NamedType」はテキストでタグ付けされた型であってはなりません。
+
+**29.5** 自動タグ付け変換は、「AlternativeTypeLists」の各「NamedType」に影響を与え、元々「NamedType」生成規則に含まれていた「Type」を置換「TaggedType」に置き換えます。置換「TaggedType」は以下のように指定されます。
+ * a) 置換「TaggedType」表記は「Tag Type」代替を使用します。
+ * b) 置換「TaggedType」の「Class」は空です（つまり、タグ付けはコンテキスト依存です）。
+ * c) 置換「TaggedType」の「ClassNumber」は、「RootAlternativeTypeList」の最初の「NamedType」に対してはタグ値0、2番目の「NamedType」に対してはタグ値1、というように、タグ番号が増加するにつれて変化します。
+ * d) 「ExtensionAdditionAlternativesList」の最初の「NamedType」の置換後の「TaggedType」の「ClassNumber」が、「RootAlternativeTypeList」の最大の「ClassNumber」より1大きく、「ExtensionAdditionAlternativesList」の次の「NamedType」の「ClassNumber」が最初の「ClassNumber」より1大きく、以下同様にタグ番号が大きくなるにつれて、同様の処理が繰り返される。
+ * e) 置換後の「TaggedType」の「Type」は、置換される元の「Type」である。
+
+>注1 – 置換後の「TaggedType」における暗黙的タグ付けまたは明示的タグ付けの仕様に関する規則は、31.2.7に規定されている。自動タグ付けは、常に暗黙的なタグ付けとなります。ただし、「Type」がタグなし選択型、タグなしオープン型表記、またはタグなし「DummyReference」（Rec. ITU-T X.683 | ISO/IEC 8824-4, 8.3 参照）の場合は、明示的なタグ付けとなります。
+
+>注 2 – 自動タグ付けが適用されると、コンポーネントのタグは完全に決定され、自動タグ付け変換が適用される別の「AlternativeTypeLists」内の選択肢の定義で選択型が参照された場合でも、タグは変更されません。したがって、以下のケースでは、
+~~~
+T ::= CHOICE { a Ta, b Tb, c Tc }
+E ::= CHOICE {f1 E1, f2 T, f3 E3}
+~~~
+E のコンポーネントに適用される自動タグ付けは、T のタグ付け環境がどのようなものであっても、T のコンポーネント a、b、c に付与されたタグには影響しません。T が自動タグ付け環境で定義され、E が自動タグ付け環境で定義されていない場合でも、T のコンポーネント a、b、c には自動タグ付けが適用されます。
+
+>注 3 – サブタイプは自動タグ付けに影響を与えません。
+
+>注 4 – 自動タグ付けが有効な場合、拡張挿入ポイント (3.8.35 参照) 以外の場所に新しい選択肢を挿入すると、タグ変更の副作用により他の選択肢が変更され、古いバージョンの仕様との相互運用性に問題が生じる可能性があります。
+
+**29.6** 「VersionNumber」は25.1で定義されており、25.16で規定されているモジュール全体にわたる「VersionNumber」の一貫した使用に関する制約は、このプロダクション内の「number」の使用にも適用される。
+
+**29.7** 「ExtensionAdditionAlternativesList」に追加される新しい「NamedType」のタグは、「ExtensionAdditionAlternativesList」内の他の選択肢のタグよりも正準的に大きく（8.6を参照）、かつ「ExtensionAdditionAlternativesList」内の最後の「NamedType」となる。
+
+**29.8** 選択型には、タグがすべて同じではない値が含まれます。(タグは、選択型に値を提供した選択肢によって異なります。)
+
+**29.9** この型が拡張マーカーを持たず、本勧告｜国際規格で異なるタグを持つ型の使用が要求されている場所（29.3参照）で使用される場合、選択型の値として考えられるすべてのタグが、この要件において考慮されるものとする。以下の例では、「TagDefault」がAUTOMATIC TAGSではないと仮定し、この要件を示している。
+
+~~~
+EXAMPLES
+1     A ::= CHOICE {
+b     B,
+c     NULL}
+
+      B ::= CHOICE {
+d     [0] NULL,
+e     [1] NULL}
+
+2     A ::= CHOICE {
+b     B,
+c     C}
+
+      B ::= CHOICE {
+d     [0] NULL,
+e     [1] NULL}
+
+      C ::= CHOICE {
+f     [2] NULL,
+g     [3] NULL}
+
+3     (Incorrect)
+      A ::= CHOICE {
+b     B,
+c     C}
+
+      B ::= CHOICE {
+d     [0] NULL,
+e     [1] NULL}
+
+      C ::= CHOICE {
+f     [0] NULL,
+g     [1] NULL}
+~~~
+例1と例2は表記法の正しい使用法です。例3は、型dと型fのタグ、および型eと型gのタグが同一であるため、自動タグ付けなしでは誤りです。
+
+**29.10** 「AlternativeTypeLists」に含まれるすべての「NamedType」の「識別子」は、そのリスト内の他の「NamedType」の識別子と異なるものとします。
+
+**29.11** 選択型の値を定義する表記法は「ChoiceValue」とし、「XMLValue」として使用する場合は「XMLChoiceValue」とします。これらの表記法は以下のとおりです。
+~~~
+ChoiceValue ::= identifier ":" Value
+XMLChoiceValue ::= "<" & identifier ">" XMLValue "</" & identifier ">"
+~~~
+
+**29.12** 「Value」または「XMLValue」は、「AlternativeTypeLists」内の「identifier」で指定された型の値を表す表記法とする。
+
+## 30 選択型の表記法
+
+**30.1** 選択型（3.8.66 参照）を定義するための表記法は、「SelectionType」とする。
+~~~
+SelectionType ::= identifier "<" Type
+~~~
+ここで、「Type」は選択型を表し、「identifier」は、その選択型の定義の「AlternativeTypeLists」に現れる「NamedType」の識別子です。
+
+**30.2** 「Type」が制約型を表す場合、選択は親型に対して行われ、親型のサブタイプ制約は無視されます。
+
+**30.3** 「SelectionType」が「NamedType」として使用されている場合、「NamedType」の「identifier」と「SelectionType」の「identifier」の両方が存在します。
+
+**30.4** 「SelectionType」が「Type」として使用される場合、「識別子」は保持され、選択された選択肢の型が表記される。
+
+**30.5** 選択型の値の表記は、「SelectionType」によって参照される型の値の表記と同じとする。
+
+## 31 接頭辞付き型の表記法
+
+**31.1** 一般
+
+**31.1.1** 接頭辞付き型（3.8.78 参照）は、古い型と同型であるが、異なるまたは追加のタグを持ち、異なるまたは追加の関連するエンコード命令を持つ可能性のある新しい型です。
+
+**31.1.2** 接頭辞付き型は、「TaggedType」または「EncodingPrefixedType」のいずれかです。
+
+**31.1.3** タグ付き型である接頭辞付き型は、主に本勧告｜国際規格で異なるタグを持つ型の使用が要求される場合に使用されます（25.6～25.7、27.3、および 29.3 参照）。モジュール内で AUTOMATIC TAGS の「TagDefault」を使用することで、そのモジュール内で「TaggedType」を明示的に使用することなく、この要件を満たすことができます。
+
+>注記 – プロトコルにおいて、複数のデータ型の値が任意の時点で送信される可能性があると規定されている場合、受信者が値を正しくデコードできるようにするために、異なるタグが必要となる場合がある。
+
+**31.1.4** 「EncodingPrefixedType」を用いたエンコード命令の割り当ては、関連付けられたエンコード参照によって識別されるエンコードにのみ関連し、その型の抽象値には影響を与えない。
+
+**31.1.5** プレフィックス付き型の表記は「PrefixedType」とする。
+~~~
+PrefixedType ::=
+        TaggedType
+    |   EncodingPrefixedType
+~~~
+
+>注記 – 「PrefixedType」の構文仕様は、タグ付けをエンコーディング命令の割り当てとして記述すれば、より簡潔かつ明確になります。しかし、歴史的に見て、タグ付けはASN.1仕様の初期バージョンで導入されており、型定義の正当性に影響を与える可能性があります。エンコーディングのプレフィックス付き型が導入された際に、タグ付けの概念（および関連する構文記述）に対する最小限の変更が行われました。タグ付けは、エンコーディング命令の割り当てとは構文的にも異なります。タグ付けが明示的であるか暗黙的であるかの指定は、タグの閉じ「]」の後に行われ、通常のエンコーディング命令の場合のように「[」と「]」のペアで囲まれることはありません。
+
+**31.1.6** 「PrefixedType」の値の表記は「PrefixedValue」とし、「XMLValue」として使用する場合は「XMLPrefixedValue」とします。これらの表記法は次のとおりです。
+~~~
+PrefixedValue ::= Value
+XMLPrefixedValue ::= XMLValue
+~~~
+ここで、「Value」または「XMLValue」は、「TaggedType」の「Type」の値、または「PrefixedType」の「EncodingPrefixedType」の値を表す表記法です。
+
+>注1 – この表記法には、「Tag」も「EncodingPrefix」のいかなる部分も現れません。
+
+>注2 – エンコード制御セクションにおいて、エンコード命令を型に割り当てることもできます（54項参照）。このような割り当ては、型の値の表記法には影響を与えません。
+
+**31.2** タグ付き型
+
+**31.2.1** タグ付き型の表記法は「TaggedType」とします。
+~~~
+TaggedType ::=
+        Tag Type
+    |   Tag IMPLICIT Type
+    |   Tag EXPLICIT Type
+Tag ::= "[" EncodingReference Class ClassNumber "]"
+EncodingReference ::=
+        encodingreference ":"
+    |   empty
+ClassNumber ::=
+        number
+    |   DefinedValue
+Class ::= UNIVERSAL
+    |   APPLICATION
+    |   PRIVATE
+    |   empty
+~~~
+
+**31.2.2** 「タグ」内で使用される場合、「encodingreference」はTAGでなければならない。「タグ」内の「EncodingReference」は、モジュールのデフォルトのエンコーディング参照がTAGである場合を除き、「空」であってはならない（13.5参照）。
+
+**31.2.3** 「定義値」内の「値参照」は整数型で、負でない値が割り当てられなければならない。
+
+**31.2.4** 新しい型は古い型と同型であるが、クラス「Class」と番号「ClassNumber」を持つタグを持つ。ただし、「Class」が「空」の場合は、タグはコンテキスト固有のクラスであり、番号は「ClassNumber」となる。
+
+**31.2.5** 「Class」は、本勧告｜国際規格で定義される型を除き、UNIVERSALであってはならない。
+
+>注1 – ユニバーサルクラスタグの使用は、ITU-TとISOによって随時合意されている。
+
+>注記2 – 細目G.2.12には、タグクラスのスタイル的な使用に関するガイダンスとヒントが記載されています。
+
+**31.2.6** タグの適用は、暗黙的タグ付けまたは明示的タグ付けのいずれかです。暗黙的タグ付けは、オプションを提供する符号化規則において、転送中に「TaggedType」内の「Type」の元のタグを明示的に識別する必要がないことを示します。
+
+>注記 – 古いタグがユニバーサルクラスであった場合、古いタグを保持すると便利な場合があります。これにより、新しい型のASN.1定義を知らなくても、古い型を一意に識別できます。ただし、転送オクテットの最小化は通常、IMPLICITを使用することで実現されます。IMPLICITを使用した符号化の例は、Rec. ITU-T X.690 | ISO/IEC 8825-1に記載されています。
+
+**31.2.7** タグ付け構造は、次のいずれかが成立する場合に明示的タグ付けを指定します。
+* a) 「Tag EXPLICIT Type」代替が使用されている場合。
+* b) 「タグタイプ」の代替が使用され、モジュールの「タグデフォルト」の値が明示的タグまたは空の場合。
+* c) 「タグタイプ」の代替が使用され、モジュールの「タグデフォルト」の値が暗黙的タグまたは自動タグの場合。ただし、「タイプ」で定義されている型は、タグなし選択型、タグなしオープン型、またはタグなし「ダミーリファレンス」のいずれかです（ITU-T勧告X.683 | ISO/IEC 8824-4、8.3参照）。
+
+それ以外の場合、タグ構造は暗黙的タグ付けを指定します。
+
+**31.2.8** 「クラス」が「空」の場合、「タグ」の使用には、25.6から25.7、27.3、および29.3で規定されている個別タグの要件によって暗示される制限を除き、制限はありません。
+
+**31.2.9** 「Type」で定義された型がタグなし選択型、タグなしオープン型、またはタグなし「DummyReference」である場合、IMPLICIT代替は使用されない（ITU-T勧告X.683 | ISO/IEC 8824-4、8.3参照）。
+
+**31.3** エンコーディング接頭辞付き型
+
+**31.3.1** エンコーディング接頭辞付き型の表記法は「EncodingPrefixedType」とする。
+~~~
+EncodingPrefixedType ::=
+    EncodingPrefix Type
+EncodingPrefix ::=
+    "[" EncodingReference EncodingInstruction "]"
+~~~
+
+「EncodingReference」は31.2.1で定義されています。
+
+**31.3.2** 「EncodingInstruction」生成規則は、「EncodingReference」で識別される勧告｜国際規格（附属書E参照）で規定されており、ASN.1語彙項目（コメント、cstring、空白を含む）の任意のシーケンスで構成できます。
+
+>注1 – 「[」および「]」語彙項目は、「EncodingInstruction」には出現しません。
+
+>注2 – この勧告｜国際規格の将来のバージョンでは、附属書Eにさらなるエンコーディング参照が追加される可能性があります。ASN.1ツールは、「encodingreference」が附属書Eで規定されているいずれかでない場合は（警告のみを）出力し、「]」を終端文字として使用して「EncodingPrefix」全体を無視することが推奨されます（上記注1参照）。
+
+**31.3.3** 「EncodingReference」が空の場合、エンコーディングプレフィックスのエンコーディング参照がモジュールのデフォルトのエンコーディング参照となります。
+
+>注意 – モジュールのデフォルトのエンコーディング参照が TAG (31.2.2 を参照) であり、「EncodingReference」が「空」の場合、「PrefixedType」は「EncodingPrefixedType」ではなく「TaggedType」になります。
+
+**31.3.4** 一般に、（同一のエンコーディング参照を持つ）組み合わせて使用できるエンコーディング命令、および特定の命令または命令の組み合わせを適用できる型には制限があります。これらの制限は、エンコーディング参照に関連する勧告｜国際規格（附属書E参照）で規定されており、本勧告｜国際規格では規定されていません。
+
+## 32 オブジェクト識別子型の表記
+
+**32.1** オブジェクト識別子型（3.8.54参照）は、「ObjectIdentifierType」という表記で参照されるものとします。
+~~~
+ObjectIdentifierType ::=
+        OBJECT IDENTIFIER
+~~~
+
+**32.2** この型は、ユニバーサルクラス6のタグを持ちます。
+
+**32.3** オブジェクト識別子の値表記は「ObjectIdentifierValue」とし、「XMLValue」として使用する場合は「XMLObjectIdentifierValue」とします。これらの表記は
+~~~
+ObjectIdentifierValue ::=
+        "{" ObjIdComponentsList "}"
+    |   "{" DefinedValue ObjIdComponentsList "}"
+ObjIdComponentsList ::=
+        ObjIdComponents
+    |   ObjIdComponents ObjIdComponentsList
+ObjIdComponents ::=
+        NameForm
+    |   NumberForm
+    |   NameAndNumberForm
+    |   DefinedValue
+NameForm ::= identifier
+NumberForm ::= number | DefinedValue
+NameAndNumberForm ::=
+        identifier "(" NumberForm ")"
+XMLObjectIdentifierValue ::=
+        XMLObjIdComponentList
+XMLObjIdComponentList ::=
+        XMLObjIdComponent
+    |   XMLObjIdComponent & "." & XMLObjIdComponentList
+XMLObjIdComponent ::=
+        NameForm
+    |   XMLNumberForm
+    |   XMLNameAndNumberForm
+XMLNumberForm ::= number
+XMLNameAndNumberForm ::=
+        identifier & "(" & XMLNumberForm & ")"
+~~~
+
+**32.4** 「NumberForm」の「DefinedValue」における「valuereference」は整数型で、負でない値が割り当てられるものとする。
+
+**32.5** 「ObjectIdentifierValue」の「DefinedValue」における「valuereference」はオブジェクト識別子型でなければならない。
+
+**32.6** 「ObjIdComponents」の「DefinedValue」は相対オブジェクト識別子型で、オブジェクト識別子ツリー内の開始ノードから後続ノードへのアークの順序付き集合を識別するものとする。開始ノードは先行する「ObjIdComponents」によって識別され、後続の「ObjIdComponents」（もしあれば）は後続ノードからのアークを識別する。開始ノードはルートノードでもルート直下のノードでもないことが要求される。
+
+>注記：相対オブジェクト識別子値は、オブジェクトを一意に識別するために、特定のオブジェクト識別子値と関連付けられる必要がある。オブジェクト識別子の値は少なくとも2つの要素を持つ必要があります（32.11を参照）。これが、開始ノードに制限がある理由です。
+
+**32.7** 「NameForm」は、ITU-T勧告X.660 | ISO/IEC 9834-1の附属書A（本勧告 | 国際規格の附属書Fも参照）に数値と識別子が規定されているオブジェクト識別子構成要素にのみ使用し、ITU-T勧告X.660 | ISO/IEC 9834-1の附属書AからCに規定されている識別子のいずれかでなければならない。
+
+>注記 – 「NameForm」の使用が許可されている場合、ITU-T勧告X.660 | ISO/IEC 9834-1のA.1.2では、状況によっては「NameAndNumberForm」の使用が推奨されている。
+
+**32.8** ITU-T勧告X.660 | ISO/IEC 9834-1で同義識別子が規定されている場合、同義語はITU-T勧告X.660 | に従って登録された際に定められた条件の下で使用することができる。 ISO/IEC 9834-1。同じ名前が、Rec. ITU-T X.660 | ISO/IEC 9834-1で規定された識別子と、「NameForm」を含むモジュール内のASN.1値参照の両方である場合、オブジェクト識別子値内の名前はRec. ITU-T X.660 | ISO/IEC 9834-1の識別子として扱われるものとする。
+
+**32.9** 「NumberForm」および「XMLNumberForm」内の「数値」は、オブジェクト識別子構成要素に割り当てられた数値とする。
+
+**32.10** 3つの最上位アークの下にある「NameAndNumberForm」および「XMLNameAndNumberForm」で使用できる「識別子」には柔軟性がある。これらの識別子はエンコーディングには含まれず、時間の経過とともに変更される可能性がある。これは、組織名が変更される可能性があることを考慮しているためである。アークの識別子は通常、アークの上位ノードを担当する登録機関と、後続のアークの責任が割り当てられている登録機関の間で合意されるべきです。
+
+>注記 – 最上位3アークの下位アークを担当する登録機関は、ITU-T勧告X.660 | ISO/IEC 9834-1で規定されています。
+
+**32.11** オブジェクト識別子の値に関連するセマンティクスは、ITU-T勧告X.660 | ISO/IEC 9834-1で規定されています。
+
+>注記 – ITU-T勧告X.660 | ISO/IEC 9834-1では、オブジェクト識別子の値は少なくとも2つのアークを含むことが要求されています。
+
+**32.12** オブジェクト識別子構成要素の重要な部分は、「NameForm」、 「NumberForm」、または「XMLNumberForm」であり、これらに縮約されてオブジェクト識別子構成要素の数値が提供されます。ITU-T勧告X.660 | ISO/IEC 9834-1で規定されているアークを除きます。 ITU-T X.660 | ISO/IEC 9834-1 附属書 A ～ C（本勧告 | 国際規格の附属書 F も参照）によれば、オブジェクト識別子構成要素の数値は、オブジェクト識別子値表記のインスタンスに常に存在します。
+
+**32.13** 「ObjectIdentifierValue」にオブジェクト識別子値の「DefinedValue」が含まれる場合、それが参照するオブジェクト識別子構成要素のリストは、値に明示的に存在する構成要素の前に付加されます。
+
+>注記 – ITU-T X.660 | ISO/IEC 9834-1 勧告では、オブジェクトを識別するためにオブジェクト識別子値が割り当てられる場合は常に、オブジェクト記述子値も割り当てることが推奨されています。
+
+例
+
+Rec. ITU-T X.660 | ISO/IEC 9834-1 で規定されている識別子が割り当てられている場合、以下の値：
+~~~
+{ iso standard 8571 application-context (1) }
+~~~
+および
+~~~
+{ 1.0.8571.1 }
+~~~
+はそれぞれ、ISO 8571で定義されているオブジェクト application-context を識別します。これは、「XMLObjectIdentifierValue」の
+~~~
+iso.standard.8571.application-context(1)
+~~~
+および
+~~~
+1.0.8571.1
+~~~
+も同様です。
+
+以下の追加定義：
+~~~
+ftam OBJECT IDENTIFIER ::= { iso standard 8571 }
+~~~
+以下の値は上記の値と同等です。
+~~~
+{ ftam application-context(1) }
+~~~
+
+## 33 相対オブジェクト識別子型の表記
+
+**33.1** 相対オブジェクト識別子型（3.8.64 参照）は、「RelativeOIDType」という表記で参照されるものとする。
+~~~
+RelativeOIDType ::= RELATIVE-OID
+~~~
+
+**33.2** この型には、ユニバーサルクラス13番のタグがあります。
+
+**33.3** 相対オブジェクト識別子の値表記は「RelativeOIDValue」とし、「XMLValue」として使用する場合は「XMLRelativeOIDValue」とします。これらの生成規則は次のとおりです。
+~~~
+RelativeOIDValue ::=
+        "{" RelativeOIDComponentsList "}"
+RelativeOIDComponentsList ::=
+        RelativeOIDComponents
+    |   RelativeOIDComponents RelativeOIDComponentsList
+RelativeOIDComponents ::=
+        NumberForm
+    |   NameAndNumberForm
+    |   DefinedValue
+XMLRelativeOIDValue ::=
+        XMLRelativeOIDComponentList
+XMLRelativeOIDComponentList ::=
+        XMLRelativeOIDComponent
+    |   XMLRelativeOIDComponent & "." & XMLRelativeOIDComponentList
+XMLRelativeOIDComponent ::=
+        XMLNumberForm
+    |   XMLNameAndNumberForm
+~~~
+
+**33.4** 生成規則「NumberForm」、「NameAndNumberForm」、「XMLNumberForm」、「XMLNameAndNumberForm」、およびそれらの意味は、32.3節から32.12節で定義されます。
+
+**33.5** 「RelativeOIDComponents」の「DefinedValue」は相対オブジェクト識別子型であり、オブジェクト識別子ツリー内の開始ノードからオブジェクト識別子ツリー内の後続ノードへの順序付きアークの集合を識別します。開始ノードは、前の「RelativeOIDComponents」（存在する場合）によって識別され、後の「RelativeOIDComponents」（存在する場合）は、後続ノードからのアークを識別します。
+
+**33.6** 最初の「RelativeOIDComponents」または「XMLRelativeOIDComponent」は、オブジェクト識別子ツリー内の開始ノードからオブジェクト識別子ツリー内の後続ノードへの1つ以上のアークを識別します。開始点は、型定義に関連付けられたコメントによって定義できます。型定義に関連するコメント内に開始ノードの定義がない場合、通信インスタンスにおいてオブジェクト識別子値として送信する必要があります（G.2.21 参照）。開始ノードは、ルートノードでもルート直下のノードでもありません。
+
+>注記：相対オブジェクト識別子値は、オブジェクトを一意に識別するために、特定のオブジェクト識別子値と関連付けられる必要があります。オブジェクト識別子値は、少なくとも2つの構成要素を持つ必要があります（32.11 参照）。これが、開始ノードに制限がある理由です。
+
+例
+以下の定義の場合：
+~~~
+thisUniversity OBJECT IDENTIFIER ::=
+        {joint-iso-itu-t example(999) university(56) thisuni(32)}
+firstgroup RELATIVE-OID ::= {science-fac(4) maths-dept(3)}
+~~~
+またはXML値表記の場合：
+~~~
+thisUniversity ::= <OBJECT_IDENTIFIER>2.999.56.32</OBJECT_IDENTIFIER>
+firstgroup ::= <RELATIVE_OID>4.3</RELATIVE_OID>
+~~~
+相対オブジェクト識別子：
+~~~
+relOID RELATIVE-OID ::= {firstgroup room(4) socket(6)}
+~~~
+またはXML値表記の場合：
+~~~
+relOID ::= <RELATIVE_OID>4.3.4.6</RELATIVE_OID>
+~~~
+を現在のルート (アプリケーションによって認識されているか、アプリケーションによって送信されている) が thisUniversity である場合、オブジェクト識別子の値は {2 999 56 32 4 3 4 6} になります。
+
+
