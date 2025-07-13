@@ -2289,9 +2289,9 @@ NullValue ::= NULL
 XMLNullValue ::= empty
 ~~~
 
-## 25 シーケンス型の表記法
+## 25 シーケンス(sequence)型の表記法
 
-**25.1** シーケンス型（3.8.67 参照）を定義するための表記法は、「SequenceType」とする。
+**25.1** シーケンス(sequence)型（3.8.67 参照）を定義するための表記法は、「SequenceType」とする。
 ~~~
 SequenceType ::=
     SEQUENCE "{" "}"
@@ -2445,8 +2445,8 @@ XMLComponentValueList ::=
 
 **25.20** 「SequenceType」内のOPTIONALまたはDEFAULTとマークされていない各「NamedType」に対して、1つの「NamedValue」または「XMLNamedValue」が存在し、値は対応する「NamedType」シーケンスと同じ順序でなければならない。
 
-## 26 シーケンス型（sequence-of type）の表記法
-**26.1** 別の型からシーケンス型（3.8.68 参照）を定義する表記法は、「SequenceOfType」とする。
+## 26 シーケンス(sequence-of)型の表記法
+**26.1** 別の型からシーケンス(sequence-of)型（3.8.68 参照）を定義する表記法は、「SequenceOfType」とする。
 ~~~
 SequenceOfType ::= SEQUENCE OF Type | SEQUENCE OF NamedType
 ~~~
@@ -2546,7 +2546,7 @@ XMLDelimitedItem ::=
 
 **26.12** 「SequenceOfType」の2番目の選択肢が使用される場合、「SequenceOfValue」の2番目の選択肢が使用され、「NamedValueList」内の各「NamedValue」には、「SequenceOfType」の「NamedType」で指定された型の「Value」が含まれます。「NamedValue」の「識別子」は、「SequenceOfType」の「NamedType」の「識別子」と同じでなければなりません。
 
-## 27 集合型(set型)の表記 Notation for set types
+## 27 集合(set)型の表記 Notation for set types
 
 **27.1** 他の型からセット型（3.8.72 参照）を定義するための表記法は「SetType」とします。
 ~~~
@@ -2594,9 +2594,9 @@ XMLSetValue ::=
 
 >注 – これらの「NamedValue」または「XMLNamedValue」は任意の順序で出現できます。
 
-## 28 集合型の表記法
+## 28 集合(set-of)型の表記法
 
-**28.1** 別の型から集合型（3.8.73 参照）を定義するための表記法は、「SetOfType」とする。
+**28.1** 別の型から集合(set-of)型（3.8.73 参照）を定義するための表記法は、「SetOfType」とする。
 ~~~
 SetOfType ::=
        SET OF Type
@@ -2632,7 +2632,7 @@ XMLSetOfValue ::=
 
 **28.5** 「SetOfType」の2番目の選択肢が使用される場合、「SetOfValue」の2番目の選択肢が使用され、「NamedValueList」内の各「NamedValue」シーケンスには、「SetOfType」の「NamedType」で指定された型の「Value」が含まれます。「NamedValue」の「識別子」は、「SetOfType」の「NamedType」の「識別子」と同じでなければなりません。
 
-## 29 選択型の表記法
+## 29 選択(choice)型の表記法
 
 **29.1** 他の型から選択型（3.8.14参照）を定義するための表記法は、「ChoiceType」です。
 ~~~
@@ -2742,7 +2742,7 @@ XMLChoiceValue ::= "<" & identifier ">" XMLValue "</" & identifier ">"
 
 **29.12** 「Value」または「XMLValue」は、「AlternativeTypeLists」内の「identifier」で指定された型の値を表す表記法とする。
 
-## 30 選択型の表記法
+## 30 選択(selection)型の表記法
 
 **30.1** 選択型（3.8.66 参照）を定義するための表記法は、「SelectionType」とする。
 ~~~
@@ -2758,7 +2758,7 @@ SelectionType ::= identifier "<" Type
 
 **30.5** 選択型の値の表記は、「SelectionType」によって参照される型の値の表記と同じとする。
 
-## 31 接頭辞付き型の表記法
+## 31 接頭辞付き(prefixed)型の表記法
 
 **31.1** 一般
 
@@ -2864,7 +2864,7 @@ EncodingPrefix ::=
 
 **31.3.4** 一般に、（同一のエンコーディング参照を持つ）組み合わせて使用できるエンコーディング命令、および特定の命令または命令の組み合わせを適用できる型には制限があります。これらの制限は、エンコーディング参照に関連する勧告｜国際規格（附属書E参照）で規定されており、本勧告｜国際規格では規定されていません。
 
-## 32 オブジェクト識別子型の表記
+## 32 オブジェクト識別子(object identifier)型の表記
 
 **32.1** オブジェクト識別子型（3.8.54参照）は、「ObjectIdentifierType」という表記で参照されるものとします。
 ~~~
@@ -2964,7 +2964,7 @@ ftam OBJECT IDENTIFIER ::= { iso standard 8571 }
 { ftam application-context(1) }
 ~~~
 
-## 33 相対オブジェクト識別子型の表記
+## 33 相対オブジェクト識別子(relative object identifier)型の表記
 
 **33.1** 相対オブジェクト識別子型（3.8.64 参照）は、「RelativeOIDType」という表記で参照されるものとする。
 ~~~
@@ -3024,4 +3024,196 @@ relOID ::= <RELATIVE_OID>4.3.4.6</RELATIVE_OID>
 ~~~
 を現在のルート (アプリケーションによって認識されているか、アプリケーションによって送信されている) が thisUniversity である場合、オブジェクト識別子の値は {2 999 56 32 4 3 4 6} になります。
 
+## 34 OID 国際化リソース識別子型の表記法
 
+**34.1** OID 国際化リソース識別子型 (3.8.47 参照) は、「IRIType」という表記法で参照されるものとする。
+~~~
+IRIType ::= OID-IRI
+~~~
+**34.2** この型は、ユニバーサルクラス番号 35 のタグを持つ。
+
+**34.3** OID 国際化リソース識別子の値の表記法は「IRIValue」とする。また、「XMLValue」として使用する場合は「XMLIRIValue」とする。これらの表記法は以下のとおりである。
+~~~
+IRIValue ::=
+        """
+        FirstArcIdentifier
+        SubsequentArcIdentifier
+        """
+FirstArcIdentifier ::=
+        "/" ArcIdentifier
+SubsequentArcIdentifier ::=
+        "/" ArcIdentifier SubsequentArcIdentifier
+    |   empty
+ArcIdentifier ::=
+        integerUnicodeLabel
+    |   non-integerUnicodeLabel
+XMLIRIValue ::=
+        FirstArcIdentifier
+        SubsequentArcIdentifier
+~~~
+
+**34.4** 「FirstArcIdentifier」は、OIDツリーのルートから1つのアーク（長いアークも含む）を識別するものとする。
+
+**34.5** 各「SubsequentArcIdentifier」は、先行する「ArcIdentifier」から1つのアークを識別するものとする。
+
+例
+
+ITU-T勧告X.660に規定されている識別子が割り当てられている場合 | ISO/IEC 9834-1およびISO/IEC 19785では、オブジェクトは次のように識別されます。
+~~~
+{iso registration-authority cbeff(19785) organizations(0) jtc1-sc37(257) patron-formats(1) tlv-encoded (5)}
+~~~
+またはXML値表記では、次のように識別されます。
+~~~
+<OID>1.1.19785.0.257.1.5</OID>
+~~~
+これはTLVエンコードされたCBEFF Patronフォーマットを識別します。ASN.1 OID-IRI識別子として、
+~~~
+"/ISO/Registration_Authority/19785.CBEFF/Organizations/JTC1-SC37/Patron-formats/TLV-encoded"
+~~~
+ も持つことができます。
+またはXML値では、表記法:
+~~~
+<OID-IRI>/ISO/Registration_Authority/19785.CBEFF/Organizations/JTC1-SC37/Patron-formats/TLV-encoded</OID-IRI>
+~~~
+
+## 35 相対OID国際化リソース識別子型の表記法
+
+**35.1** 相対OID国際化リソース識別子型（3.8.62参照）は、「RelativeIRIType」という表記法で参照されるものとする。
+~~~
+RelativeIRIType ::= RELATIVE-OID-IRI
+~~~
+**35.2** この型は、ユニバーサルクラス番号36のタグを持つ。
+
+**35.3** 相対OID国際化リソース識別子の値表記は「RelativeIRIValue」とし、「XMLValue」として使用する場合は「XMLRelativeIRIValue」とする。これらの表記法は以下のとおりである。
+~~~
+RelativeIRIValue ::=
+        """
+        FirstRelativeArcIdentifier
+        SubsequentArcIdentifier
+        """
+FirstRelativeArcIdentifier ::=
+        ArcIdentifier
+XMLRelativeIRIValue ::=
+        FirstRelativeArcIdentifier
+        SubsequentArcIdentifier
+~~~
+
+**35.4** 「FirstRelativeArcIdentifier」は、オブジェクト識別子ツリー内の開始ノードからオブジェクト識別子ツリー内の後続ノードへのアークを識別するものとする。開始点は、型定義に関連付けられたコメントによって定義することができる。型定義に関連付けられたコメント内に開始ノードの定義がない場合、通信インスタンスにおいてOID国際化リソース識別子値として伝送する必要がある。
+
+>注記 – 相対OID国際化リソース識別子値は、リソースを一意に識別するために、特定のOID国際化参照識別子値と関連付けられる必要があります。
+
+例
+
+以下のノードが識別されている場合：
+~~~
+cbeffPatronFormats OID-IRI ::=
+        "/ISO/Registration_Authority/19785.CBEFF/Patron-formats"
+~~~
+相対OID国際化リソース識別子：
+~~~
+tlv-encoded RELATIVE-OID-IRI ::= "TLV-encoded"
+~~~
+は、TLVエンコードされたPatronフォーマットを識別します。
+
+## 36 embedded-pdv 型の表記法
+
+**36.1** embedded-pdv 型（3.8.24 参照）は、「EmbeddedPDVType」という表記法で参照されるものとする。
+~~~
+EmbeddedPDVType ::= EMBEDDED PDV
+~~~
+
+>注記 – 「Embedded PDV」という用語は、メッセージに埋め込まれた、異なる抽象構文（本質的には、別個の（かつ識別された）プロトコルで定義されたメッセージの値とエンコーディング）に基づく抽象値を意味する。歴史的には、OSI プレゼンテーション層での使用から「Embedded Presentation Data Value（埋め込みプレゼンテーションデータ値）」を意味していたが、この拡張は現在では使用されていないため、「embedded value（埋め込み値）」と解釈すべきである。
+
+**36.2** この型は、ユニバーサルクラス 11 のタグを持つ。
+
+**36.3** この型は、以下を表す値で構成される。
+ * a) ASN.1 型の値である可能性もあるが、必ずしもそうである必要はない単一のデータ値のエンコーディング。及び
+ * b) 以下の識別（個別または両方）：
+   * 1) 抽象構文、及び
+   * 2) 転送構文。
+
+>注1 – データ値は、ASN.1型の値、あるいは例えば静止画像や動画の符号化方式である場合がある。識別は、1つまたは2つのオブジェクト識別子、あるいは（OSI環境においては）抽象構文と転送構文を指定するOSIプレゼンテーションコンテキスト識別子を参照する。
+
+>注2 – 抽象構文および／または符号化方式の識別は、アプリケーション設計者が固定値として決定することも可能であり、その場合、通信インスタンスには符号化されない。
+
+**36.4** embedded-pdv型には、関連型が存在する。この関連型は、embedded-pdv型の値およびサブタイプの表記をサポートするために使用される。
+
+**36.5** 自動タグ付け環境を前提とする、値の定義およびサブタイプ化のための関連型は、（規範的なコメント付きで）以下のとおりである。
+
+~~~
+SEQUENCE {
+identification            CHOICE {
+        syntaxes                 SEQUENCE {
+            abstract                 OBJECT IDENTIFIER,
+            transfer                 OBJECT IDENTIFIER }
+            -- Abstract and transfer syntax object identifiers
+            -- 抽象構文および転送構文オブジェクト識別子 --,
+            syntax                  OBJECT IDENTIFIER
+            -- A single object identifier for identification of the abstract
+            -- and transfer syntaxes
+            -- 抽象構文および転送構文を識別するための単一のオブジェクト識別子 --,
+            presentation-context-id INTEGER
+            -- (Applicable only to OSI environments)
+            -- The negotiated OSI presentation context identifies the
+            -- abstract and transfer syntaxes
+            -- (OSI 環境にのみ適用可能)
+            -- ネゴシエートされた OSI プレゼンテーションコンテキストは、
+            -- 抽象構文と転送構文を識別します --,
+            context-negotiation     SEQUENCE {
+            presentation-context-id INTEGER,
+            transfer-syntax         OBJECT IDENTIFIER }
+            -- (Applicable only to OSI environments)
+            -- Context-negotiation in progress, presentation-context-id
+            -- identifies only the abstract syntax
+            -- so the transfer syntax shall be specified
+            -- (OSI 環境にのみ適用可能)
+            -- コンテキストネゴシエーションが進行中です。
+            -- プレゼンテーションコンテキスト ID は抽象構文のみを
+            -- 識別するため、転送構文を指定する必要があります --,
+            transfer-syntax         OBJECT IDENTIFIER
+            -- The type of the value (for example, specification that it is
+            -- the value of an ASN.1 type)
+            -- is fixed by the application designer (and hence known to both
+            -- sender and receiver). This
+            -- case is provided primarily to support
+            -- selective-field-encryption (or other encoding
+            -- transformations) of an ASN.1 type --
+            -- 値の型（例えば、ASN.1型の値であることの指定）は
+            -- アプリケーション設計者によって固定されており（したがって、
+            -- 送信側と受信側の両方に既知です）。このケースは、主にASN.1型の
+            -- 選択フィールド暗号化（またはその他のエンコード変換）を
+            -- サポートするために提供されています --,
+            fixed                   NULL
+            -- The data value is the value of a fixed ASN.1 type (and hence
+            -- known to both sender
+            -- and receiver)
+            -- データ値は固定のASN.1型の値です（したがって、
+            -- 送信側と受信側の両方に既知です）。 -- },
+        data-value-descriptor ObjectDescriptor OPTIONAL
+            -- This provides human-readable identification of the class of the
+            -- value
+            -- これは、値のクラスを人間が読める形式で識別するものです --,
+data-value                         OCTET STRING }
+( WITH COMPONENTS {
+        ... ,
+        data-value-descriptor ABSENT } )
+~~~
+
+>注記 – embedded-pdv 型には、データ値記述子値を組み込むことはできません。ただし、ここで示す関連型の定義は、embedded-pdv 型、external 型、および無制限文字列型の間に存在する共通性の基礎となります。
+
+**36.6** presentation-context-id 代替は、OSI 環境でのみ適用可能であり、整数値は OSI 定義コンテキスト集合内の OSI プレゼンテーションコンテキスト識別子でなければなりません。この代替は、OSI コンテキストネゴシエーション中には使用してはいけません。
+
+**36.7** context-negotiation 代替は、OSI 環境でのみ適用可能であり、OSI コンテキストネゴシエーション中にのみ使用しなければなりません。整数値は、OSI 定義コンテキスト集合に追加することが提案されている OSI プレゼンテーションコンテキスト識別子でなければなりません。オブジェクト識別子 transfer-syntax は、値をエンコードするために使用される、その OSI プレゼンテーションコンテキストの提案された転送構文を識別するものでなければなりません。
+
+**36.8** embedded-pdv型の値の表記は、36.5で定義された関連型の値表記とします。ここで、OCTET STRING型のデータ値コンポーネントの値は、識別で指定された転送構文を使用したエンコードを表します。
+~~~
+EmbeddedPDVValue ::= SequenceValue
+XMLEmbeddedPDVValue ::= XMLSequenceValue
+~~~
+例 – 構文の使用など、単一のオプションを強制する場合は、次のように記述します。
+~~~
+EMBEDDED PDV (WITH COMPONENTS {
+        ... ,
+        identification (WITH COMPONENTS {
+            syntaxes PRESENT } ) } )
+~~~
