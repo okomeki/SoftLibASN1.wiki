@@ -3472,3 +3472,116 @@ a) 定義登録番号は、エスケープ シーケンスで使用される ISO
 
 **41.2** 表9は、NumericString型およびNumericString文字抽象構文に出現できる文字を示す。
 
+表9 - NumericString
+| Name   | Graphic     |
+| ------ | ----------- |
+| Digits | 0, 1, ... 9 |
+| Space  | (space)     |
+
+**41.3** NumericString文字抽象構文を識別および記述するために、以下のオブジェクト識別子、OID国際化リソース識別子、およびオブジェクト記述子値が割り当てられます。
+~~~
+{ join-iso-itu-t asn1(1) specification(0) characterStrings(1) numericString(0) }
+"/Joint-ISO-ITU-T/ASN.1/Specification/Character_Strings/Numeric_String"
+~~~
+および
+~~~
+"NumericString character abstract syntax"
+~~~
+
+>注1 – このオブジェクト識別子の値は、CHARACTER STRING値、および文字列型の識別情報を値とは別に保持する必要があるその他の場合に使用できます。
+
+>注2 – NumericString文字抽象構文の値は、以下の方法でエンコードできます。
+>* a) ISO/IEC 10646に規定されている抽象文字のエンコード規則のいずれか。この場合、文字転送構文は、ISO/IEC 10646 附属書 N の規則に関連付けられたオブジェクト識別子によって識別されます。
+>* b) 組み込み型 NumericString の ASN.1 符号化規則。この場合、文字転送構文は、オブジェクト識別子値 {joint-iso-itu-t asn1(1) basic-encoding(1)} によって識別されます。
+
+41.4 表 10 は、PrintableString 型および PrintableString 文字抽象構文に出現できる文字の一覧です。
+
+表10 - PrintableString
+| Name                  |  Graphic    |
+| :-------------------: | :---------: |
+| Latin capital letters | A, B, ... Z |
+| Latin small letters   | a, b, ... z |
+| Digits                | 0, 1, ... 9 |
+| SPACE                 | (space)     |
+| APOSTROPHE            | '           |
+| LEFT PARENTHESIS      | (           |
+| RIGHT PARENTHESIS     | )           |
+| PLUS SIGN             | +           |
+| COMMA                 | ,           |
+| HYPHEN-MINUS          | -           |
+| FULL STOP             | .           |
+| SOLIDUS               | /           |
+| COLON                 | :           |
+| EQUALS SIGN           | =           |
+| QUESTION MARK 　      | ?           |
+
+**41.5** PrintableString 文字抽象構文を識別および記述するために、以下のオブジェクト識別子、OID 国際化リソース識別子、およびオブジェクト記述子値が割り当てられます。
+~~~
+{ join-iso-itu-t asn1(1) specification(0) characterStrings(1) printableString(1) }
+"/Joint-ISO-ITU-T/ASN.1/Specification/Character_Strings/Printable_String"
+~~~
+および
+~~~
+"PrintableString character abstract syntax"
+~~~
+>注 1 – このオブジェクト識別子の値は、CHARACTER STRING 値、および文字列型の識別を値とは別に保持する必要があるその他の場合に使用できます。
+
+>注 2 – PrintableString 文字抽象構文の値は、次の方法でエンコードできます。
+>* a) ISO/IEC 10646 に規定されている抽象文字のエンコード規則のいずれか。この場合、文字転送構文は、ISO/IEC 10646 附属書Nの規則に関連付けられたオブジェクト識別子によって識別されます。
+>* b) 組み込み型 PrintableString の ASN.1 符号化規則。この場合、文字転送構文は、オブジェクト識別子 {joint-iso-itu-t asn1(1) basic-encoding(1) } によって識別されます。
+
+**41.6** UniversalString型に使用できる文字は、ISO/IEC 10646で許容されている文字のいずれかです。
+
+**41.7** この型を使用すると、ISO/IEC 10646に規定されている適合要件が適用されます。
+
+>注 – 条項42では、ISO/IEC 10646の附属書Aで定義されている「サブセット用グラフィックス文字のコレクション」に対応する、この型の複数のサブタイプを含むASN.1モジュールを定義しています。
+
+**41.8** 制限文字列型の「RestrictedCharacterStringValue」表記は、「cstring」（12.14参照）、「CharacterStringList」、「Quadruple」、または「Tuple」とします。「Quadruple」は長さ1の文字列のみを定義でき、UniversalString、UTF8String、またはBMPString型の値表記でのみ使用できます。 「タプル」は長さ1の文字列のみを定義でき、IA5String型の値表記でのみ使用できます。
+~~~
+RestrictedCharacterStringValue ::=
+    cstring
+|   CharacterStringList
+|   Quadruple
+|   Tuple
+CharacterStringList ::= "{" CharSyms "}"
+CharSyms ::=
+    CharsDefn
+|   CharSyms "," CharsDefn
+CharsDefn ::=
+    cstring
+|   Quadruple
+|   Tuple
+|   DefinedValue
+Quadruple ::= "{" Group "," Plane "," Row "," Cell "}"
+Group ::= number
+Plane ::= number
+Row ::= number
+Cell ::= number
+Tuple ::= "{" TableColumn "," TableRow "}"
+TableColumn ::= number
+TableRow ::= number
+~~~
+>注記1 – 「cstring」表記は、値に含まれる文字のグラフィックシンボルを表示できる媒体上でのみ、一義的に使用できます。逆に、媒体にそのような機能がない場合、そのようなグラフィックシンボルを使用する文字列値を一義的に指定する唯一の方法は、「CharacterStringList」表記法を使用することであり、その場合、型がUniversalString、UTF8String、BMPString、またはIA5Stringであり、「CharsDefn」の代替である「DefinedValue」が使用される場合に限ります（42.1.2を参照）。
+
+>注記2 – 条項42では、BMPString型（したがってUniversalStringおよびUTF8String）およびIA5String型の単一文字（サイズ1の文字列）を表す複数の「値参照」を定義しています。
+>* 例 – 利用可能な媒体上で文字「∑」を表現できない場合に、UniversalString に「abc∑def」という値を指定したいとします。この値は次のように表現することもできます。
+~~~
+IMPORTS BasicLatin, greekCapitalLetterSigma FROM ASN1-CHARACTER-MODULE
+{ joint-iso-itu-t asn1(1) specification(0) modules(0) iso10646(0) };
+MyAlphabet ::= UniversalString (FROM (BasicLatin | greekCapitalLetterSigma))
+mystring MyAlphabet ::= { "abc" , greekCapitalLetterSigma , "def" }
+~~~
+
+>注3 – UniversalString、UTF8String、またはBMPString型の値を指定する場合、形状が類似した異なるグラフィック文字から生じる曖昧さが解決されていない限り、「cstring」表記を使用しないでください。
+>*例 – 次の「cstring」表記は、グラフィック記号「H」、「O」、「P」、「E」がBASIC LATIN、CYRILLIC、およびBASIC GREEKアルファベットに出現し、曖昧であるため使用しないでください。
+~~~
+IMPORTS BasicLatin, Cyrillic, BasicGreek FROM ASN1-CHARACTER-MODULE
+{ joint-iso-itu-t asn1(1) specification(0) modules(0) iso10646(0) };
+MyAlphabet ::= UniversalString (FROM (BasicLatin | Cyrillic | BasicGreek))
+mystring MyAlphabet ::= "HOPE"
+~~~
+mystring の別の明確な定義は次のようになります。
+~~~
+mystring MyAlphabet(BasicLatin) ::= "HOPE"
+~~~
+正式には、mystring は MyAlphabet のサブセットの値への値参照ですが、付録 C の値マッピング規則により、MyAlphabet 内のこの値への値参照が必要な場所であればどこでも使用できます。
