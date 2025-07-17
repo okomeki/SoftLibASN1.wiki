@@ -3217,3 +3217,157 @@ EMBEDDED PDV (WITH COMPONENTS {
         identification (WITH COMPONENTS {
             syntaxes PRESENT } ) } )
 ~~~
+
+## 37 external(外部)型の表記法 Notation for the external type
+
+**37.1** external(外部)型（3.8.43 参照）は、「ExternalType」という表記で参照されます。
+~~~
+ExternalType ::= EXTERNAL
+~~~
+**37.2** このタイプには、ユニバーサルクラス、番号 8 のタグが付いています。
+**37.3** この型は次のものを表す値で構成されます。
+* a) ASN.1型の値である必要はなく、またASN.1型の値である可能性のある単一のデータ値の符号化。
+* b) 以下の識別：
+  * 1) 抽象構文。
+  * 2) 転送構文。
+* c) (任意選択で) データ値のカテゴリを人間が読める形式で記述するオブジェクト記述子。任意のオブジェクト記述子は、「ExternalType」表記法の使用に関連するコメントで明示的に許可されている場合を除き、存在してはならない。
+
+>注 – 36.3の注1は外部型にも適用される。
+
+**37.4** 外部型には関連型があります。この型は、外部型の抽象値の定義に精度を与えるために使用され、また、外部型の値とサブタイプの表記をサポートするためにも使用されます。
+
+>注 – エンコーディング規則では、エンコーディングを導出するために使用される別の型が定義される場合もあれば、関連型を参照せずにエンコーディングが指定される場合があります。例えば、BER のエンコーディングでは、歴史的な理由から異なるシーケンス型が使用されています。
+
+**37.5** 自動タグ付け環境を前提とした、値の定義とサブタイプ化に関連付けられた型は次のとおりです（規範的なコメント付き）。
+~~~
+SEQUENCE {
+identification                  CHOICE {
+        syntaxes                       SEQUENCE {
+            abstract                       OBJECT IDENTIFIER,
+            transfer                       OBJECT IDENTIFIER }
+            -- Abstract and transfer syntax object identifiers --
+            -- 抽象および転送構文オブジェクト識別子 --,
+
+            syntax                             OBJECT IDENTIFIER
+            -- A single object identifier for identification of the abstract
+            -- and transfer syntaxes --
+            -- 抽象構文と転送構文を識別するための単一のオブジェクト識別子 --,
+
+            presentation-context-id            INTEGER
+            -- (Applicable only to OSI environments)
+            -- The negotiated OSI presentation context identifies the
+            -- abstract and transfer syntaxes --
+            -- （OSI環境にのみ適用可能）
+            -- ネゴシエートされたOSIプレゼンテーションコンテキストは、
+            -- 抽象構文と転送構文を識別します。 --,
+
+            context-negotiation                SEQUENCE {
+            presentation-context-id            INTEGER,
+            transfer-syntax                    OBJECT IDENTIFIER }
+            -- (Applicable only to OSI environments)
+            -- Context-negotiation in progress, presentation-context-id
+            -- identifies only the abstract syntax
+            -- so the transfer syntax shall be specified --
+            -- （OSI環境にのみ適用可能）
+            -- コンテキストネゴシエーションが進行中です。プレゼンテーション
+            -- コンテキストIDは抽象構文のみを識別するため、転送構文を指定
+            -- する必要があります。 --,
+
+            transfer-syntax                    OBJECT IDENTIFIER
+            -- The type of the value (for example, specification that it is
+            -- the value of an ASN.1 type)
+            -- is fixed by the application designer (and hence known to both
+            -- sender and receiver). This
+            -- case is provided primarily to support
+            -- selective-field-encryption (or other encoding
+            -- transformations) of an ASN.1 type --
+            -- 値の型（例えば、ASN.1型の値であるという指定）
+            -- はアプリケーション設計者によって固定されており、送信者と受信者の
+            -- 両方が知っている。この
+            -- ケースは主に、ASN.1型の選択フィールド暗号化（またはその他の
+            -- エンコード変換）をサポートするために提供される。 --,
+
+            fixed                              NULL
+            -- The data value is the value of a fixed ASN.1 type (and hence
+            -- known to both sender
+            -- and receiver) --
+            -- データ値は固定のASN.1型の値である（したがって送信者と
+            -- 受信者の両方に知られている）-- },
+
+data-value-descriptor               ObjectDescriptor OPTIONAL
+            -- This provides human-readable identification of the class of
+            -- the value --
+            -- これは、人間が読める値のクラスの識別を提供します。 --,
+
+data-value                          OCTET STRING }
+( WITH COMPONENTS {
+        ... ,
+        identification (WITH COMPONENTS {
+            ... ,
+            syntaxes                               ABSENT,
+            transfer-syntax                        ABSENT,
+            fixed                   ABSENT } ) } )
+~~~
+
+>注記 – 歴史的な理由により、外部型では構文、転送構文、または固定された識別方法は使用できません。これらのオプションを必要とするアプリケーション設計者は、embedded-pdv型を使用してください。ここで示す関連型の定義は、外部型、無制限文字列型、およびembedded-pdv型の間に存在する共通性の基礎となります。
+
+**37.6** 36.6 および 36.7 のテキストは外部タイプにも適用されます。
+**37.7** 外部型の値の表記は、37.5 で定義された関連型の値表記とします。ここで、OCTET STRING 型のデータ値コンポーネントの値は、識別で指定された転送構文を使用したエンコードを表します。
+~~~
+ExternalValue ::= SequenceValue
+XMLExternalValue ::= XMLSequenceValue
+~~~
+
+>注記 – 歴史的な理由により、符号化規則では、8ビットの正確な倍数ではない符号化を持つEXTERNAL型の埋め込み値を転送できます。このような値は、上記の関連型を用いた値表記では表現できません。
+
+## 38 time型
+
+### 38.1 一般
+
+**38.1.1** 時間タイプ（3.8.83 参照）は、「TimeType」という表記で参照されます。
+~~~
+TimeType ::= TIME
+~~~
+
+**38.1.2** この表記法で定義された型のタグは、ユニバーサル クラス、番号 14 です。
+
+**38.1.3** 時間型の値は、「TimeValue」記法で定義されるものとします。また、「XMLValue」として使用する場合は、「XMLTimeValue」記法で定義されます。これらの記法の構文は、ISO 8601 3.4で定義された記法を用いた「simplestring」の内容として、38.3で定義されています。
+
+### 38.2 時間(time)プロパティと時間抽象値の設定
+
+**38.2.1** 表6の列1には、時間抽象値の時間プロパティの説明と名称が示されている。列2には、列1の時間プロパティに対して可能な時間プロパティ設定の名称が示されている。列3には（一般的にISO 8601を参照して）、時間プロパティを適用可能であり、対応する時間プロパティ設定を持つ抽象値が示される。
+
+>注1 – ASN.1は、ISO 8601表現でサポートされていない抽象値は規定しない。
+
+>注2 – 時間プロパティとその設定の名称は、プロパティ設定サブタイプ表記のプロパティアサーションに現れる（51節参照）。
+
+>注3 – ASN.1は、TIME抽象値が同一のプロパティとそれらのプロパティ設定を持つ場合、それらの抽象値間の順序関係を認識する。時間差を含む抽象値については、同じ時間差を持つ抽象値間でのみ順序関係が認識される。
+
+表6 - 時間抽象値のプロパティと設定
+| 時間プロパティ                     | プロパティ設定の名前 | このプロパティ設定を持つ抽象値 |
+| ------------------------------------ | ------ | ------ |
+| **抽象値の基本的性質**                 | Date | ISO 8601、4.1 を参照。日付のみを表すすべての抽象値。 |
+| 名前: 基本      | Time | ISO 8601、4.2 を参照。時刻のみを表すすべての抽象値。 |
+| コメント: このプロパティの設定は、 | Date-Time | ISO 8601、4.3 を参照。日付と時刻を表すすべての抽象値。 |
+| 抽象値の基本的性質を識別します。        | Interval | ISO 8601、4.4 を参照。すべての時間間隔の抽象値。 |
+| すべての抽象値はこのプロパティを持ちます | Rec-Interval | ISO 8601、4.5 を参照。すべての繰り返し間隔の抽象値。 |
+| ***                                  |              |                              |
+| **日付の時間スケールと精度**           | c (Century)  | ISO 8601、4.1.2.3 c) を参照。世紀のみを表す日付を含むすべての抽象値。 |
+| 名前: 日付                            | Y (Year only) | ISO 8601、4.1.2.3 b) を参照。年のみを表す日付を含むすべての抽象値。|
+|コメント: これは、日付の識別情報を含む抽象値にのみ | YM (Year-Month) | ISO 8601、4.1.2.3 a) を参照。年月スケールを使用する日付を含むすべての抽象値。 |
+|適用されます。これは、その日付の時間スケールと | YMD (Year-Month-Day) | ISO 8601、4.1.2.2 を参照。年月日の時間スケールを使用する日付を含むすべての抽象値。 |
+|精度を識別します。                         | YD (Year-Day) | ISO 8601、4.1.3.2 を参照。年日スケールを使用する日付を含むすべての抽象値。 |
+|注: 複数の日付（例えば、間隔）を識別する抽象値  | YW (Year-Week) | ISO 8601、4.1.4.3 を参照。年週スケールを使用する日付を含むすべての抽象値。 |
+|には、両方の日付に適用される単一の日付設定があります。    | YWD (Year-Week-Day) | ISO 8601、4.1.4.2 を参照してください。年-曜日-時間スケールを使用する日付を含むすべての抽象値。 |
+| *** | | |
+|関連付けられた年の種類                 | Basic               | 1582 から 9999 までの範囲の年 (または 15 から 99 までの範囲の世紀) を含むすべての抽象値。 |
+|名前: 年                             | Proleptic          | 0から1581までの範囲の年（または00から14までの範囲の世紀）を含むすべての抽象値。 |
+|コメント: これは、1つ以上の年または世紀の識別を含む抽象値にのみ適用されます。 |                     |注 – 先発グレゴリオ暦では、年の値0は紀元前1年にほぼ対応する意味を持ちます（J.2.2を参照）。|
+|この設定は、年（または世紀の識別）が「通常の」年、先発グレゴリオ | Negative         | –9999 ～ –0001 の範囲の年 (または –99 ～ –01 の範囲の世紀) を含むすべての抽象値。 |
+|暦（J.2.2 参照）の年、負の年、または4桁を超える数字で表す必要がある年のいずれかであるかを示します。| L5, L6, L7, などから無限大 (Large) |正か負かを問わず、10 進数表現でそれぞれ 5 桁、6 桁、7 桁などとなる年 (または 10 進数表現でそれぞれ 3 桁、4 桁、5 桁などとなる世紀) を含むすべての抽象値。|
+|注: 複数の年を含む抽象値（例えば、間隔）には、両方の年に適用される単一の「年」設定があります。 | | |
+|***|||
+|**時刻の精度**|H(Hour)|ISO 8601、4.2.2.3 b) を参照。時間の精度で時刻を含むすべての抽象値。|
+|名前: 時間|HM(Hour-Minute)|ISO 8601、4.2.2.3 a) を参照。分単位の精度で時刻を含むすべての抽象値。|
+|コメント: これは、時刻の識別を含む抽象値にのみ適用されます。これは、その時刻の精度を識別します。|
+|注: 複数の時刻（例えば、間隔）を識別する抽象値には、両方の時刻に適用される単一の「時間」設定があります。|
